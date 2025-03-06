@@ -4,36 +4,29 @@
  <!-- Carousel Start -->
         <div class="container-fluid p-0 mb-5">
             <div class="owl-carousel header-carousel position-relative">
+                {% for slider in sliders %}
                 <div class="owl-carousel-item position-relative">
-                    <img class="img-fluid" src="/assets/bloomers/img/carousel-1.jpg" alt="">
+                    <img class="img-fluid" src="{{ slider.image }}" alt="{{ slider.title }}">
                     <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center" style="background: rgba(0, 0, 0, .2);">
                         <div class="container">
                             <div class="row justify-content-start">
                                 <div class="col-10 col-lg-8">
-                                    <h1 class="display-2 text-white animated slideInDown mb-4">The Best Kindergarten School For Your Child</h1>
-                                    <p class="fs-5 fw-medium text-white mb-4 pb-2">Vero elitr justo clita lorem. Ipsum dolor at sed stet sit diam no. Kasd rebum ipsum et diam justo clita et kasd rebum sea elitr.</p>
-                                    <a href="" class="btn btn-primary rounded-pill py-sm-3 px-sm-5 me-3 animated slideInLeft">Learn More</a>
-                                    <a href="" class="btn btn-dark rounded-pill py-sm-3 px-sm-5 animated slideInRight">Our Classes</a>
+                                    <h1 class="display-2 text-white animated slideInDown mb-4">{{ slider.title }}</h1>
+                                    {% if slider.subtitle %}
+                                    <p class="fs-5 fw-medium text-white mb-4 pb-2">{{ slider.subtitle }}</p>
+                                    {% endif %}
+                                    {% if slider.primary_action_label %}
+                                    <a href="{{ slider.primary_action_url }}" class="btn btn-primary rounded-pill py-sm-3 px-sm-5 me-3 animated slideInLeft">{{ slider.primary_action_label }}</a>
+                                    {% endif %}
+                                    {% if slider.secondary_action_label %}
+                                    <a href="{{ slider.secondary_action_url }}" class="btn btn-dark rounded-pill py-sm-3 px-sm-5 animated slideInRight">{{ slider.secondary_action_label }}</a>
+                                    {% endif %}
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="owl-carousel-item position-relative">
-                    <img class="img-fluid" src="/assets/bloomers/img/carousel-2.jpg" alt="">
-                    <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center" style="background: rgba(0, 0, 0, .2);">
-                        <div class="container">
-                            <div class="row justify-content-start">
-                                <div class="col-10 col-lg-8">
-                                    <h1 class="display-2 text-white animated slideInDown mb-4">Make A Brighter Future For Your Child</h1>
-                                    <p class="fs-5 fw-medium text-white mb-4 pb-2">Vero elitr justo clita lorem. Ipsum dolor at sed stet sit diam no. Kasd rebum ipsum et diam justo clita et kasd rebum sea elitr.</p>
-                                    <a href="" class="btn btn-primary rounded-pill py-sm-3 px-sm-5 me-3 animated slideInLeft">Learn More</a>
-                                    <a href="" class="btn btn-dark rounded-pill py-sm-3 px-sm-5 animated slideInRight">Our Classes</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                {% endfor %}
             </div>
         </div>
         <!-- Carousel End -->
@@ -43,19 +36,19 @@
             <div class="container">
                 <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
                     <h1 class="mb-3">School Facilities</h1>
-                    <p>Eirmod sed ipsum dolor sit rebum labore magna erat. Tempor ut dolore lorem kasd vero ipsum sit eirmod sit. Ipsum diam justo sed rebum vero dolor duo.</p>
+                    <p>Our world-class facilities are designed to nurture every child's potential in a safe, modern, and culturally rich environment.</p>
                 </div>
                 <div class="row g-4">
                     <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
                         <div class="facility-item">
                             <div class="facility-icon bg-primary">
                                 <span class="bg-primary"></span>
-                                <i class="fa fa-bus-alt fa-3x text-primary"></i>
+                                <i class="fas fa-paint-brush fa-3x text-primary"></i>
                                 <span class="bg-primary"></span>
                             </div>
                             <div class="facility-text bg-primary">
-                                <h3 class="text-primary mb-3">School Bus</h3>
-                                <p class="mb-0">Eirmod sed ipsum dolor sit rebum magna erat lorem kasd vero ipsum sit</p>
+                                <h3 class="text-primary mb-3">Art & Drawing</h3>
+                                <p class="mb-0">Creative space equipped with art supplies and materials for nurturing artistic expression and talent</p>
                             </div>
                         </div>
                     </div>
@@ -63,12 +56,12 @@
                         <div class="facility-item">
                             <div class="facility-icon bg-success">
                                 <span class="bg-success"></span>
-                                <i class="fa fa-futbol fa-3x text-success"></i>
+                                <i class="fas fa-music fa-3x text-success"></i>
                                 <span class="bg-success"></span>
                             </div>
                             <div class="facility-text bg-success">
-                                <h3 class="text-success mb-3">Playground</h3>
-                                <p class="mb-0">Eirmod sed ipsum dolor sit rebum magna erat lorem kasd vero ipsum sit</p>
+                                <h3 class="text-success mb-3">Music & Dance</h3>
+                                <p class="mb-0">Well-equipped music room with instruments and space for dance activities and performances</p>
                             </div>
                         </div>
                     </div>
@@ -76,12 +69,12 @@
                         <div class="facility-item">
                             <div class="facility-icon bg-warning">
                                 <span class="bg-warning"></span>
-                                <i class="fa fa-home fa-3x text-warning"></i>
+                                <i class="fas fa-puzzle-piece fa-3x text-warning"></i>
                                 <span class="bg-warning"></span>
                             </div>
                             <div class="facility-text bg-warning">
-                                <h3 class="text-warning mb-3">Healthy Canteen</h3>
-                                <p class="mb-0">Eirmod sed ipsum dolor sit rebum magna erat lorem kasd vero ipsum sit</p>
+                                <h3 class="text-warning mb-3">Play Ground</h3>
+                                <p class="mb-0">Safe and engaging outdoor play area with modern equipment for physical development and recreation</p>
                             </div>
                         </div>
                     </div>
@@ -89,12 +82,12 @@
                         <div class="facility-item">
                             <div class="facility-icon bg-info">
                                 <span class="bg-info"></span>
-                                <i class="fa fa-chalkboard-teacher fa-3x text-info"></i>
+                                <i class="fas fa-utensils fa-3x text-info"></i>
                                 <span class="bg-info"></span>
                             </div>
                             <div class="facility-text bg-info">
-                                <h3 class="text-info mb-3">Positive Learning</h3>
-                                <p class="mb-0">Eirmod sed ipsum dolor sit rebum magna erat lorem kasd vero ipsum sit</p>
+                                <h3 class="text-info mb-3">Healthy Food</h3>
+                                <p class="mb-0">Nutritious meals prepared in our hygienic kitchen, promoting healthy eating habits</p>
                             </div>
                         </div>
                     </div>
@@ -110,18 +103,50 @@
                 <div class="row g-5 align-items-center">
                     <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
                         <h1 class="mb-4">Learn More About Our Work And Our Cultural Activities</h1>
-                        <p>Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu diam amet diam et eos. Clita erat ipsum et lorem et sit, sed stet lorem sit clita duo justo magna dolore erat amet</p>
-                        <p class="mb-4">Stet no et lorem dolor et diam, amet duo ut dolore vero eos. No stet est diam rebum amet diam ipsum. Clita clita labore, dolor duo nonumy clita sit at, sed sit sanctus dolor eos, ipsum labore duo duo sit no sea diam. Et dolor et kasd ea. Eirmod diam at dolor est vero nonumy magna.</p>
+                        <p>At Bloomers, we take pride in blending excellent academic standards with rich Nigerian cultural values. Our students don't just excel in their studies; they become well-rounded individuals who understand and appreciate their heritage.</p>
+                        <p class="mb-4">From celebrating cultural festivals like New Yam Festival to organizing inter-house sports competitions, we ensure our students experience the best of Nigerian traditions. Our curriculum includes indigenous language classes, traditional music and dance, and regular cultural exhibitions where students showcase their talents. We believe in the saying "Omoluabi" - a person of good character, as we raise future leaders who are both globally competitive and culturally conscious.</p>
                         <div class="row g-4 align-items-center">
                             <div class="col-sm-6">
-                                <a class="btn btn-primary rounded-pill py-3 px-5" href="">Read More</a>
+                                <div class="d-flex align-items-center">
+                                    <div class="rounded flex-shrink-0 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; background: #FFF5F3;">
+                                        <i class="fas fa-crown fa-2x text-primary"></i>
+                                    </div>
+                                    <div class="ms-3">
+                                        <h6 class="text-primary mb-1">Traditional Values</h6>
+                                        <small>Omoluabi & Excellence</small>
+                                    </div>
+                                </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="d-flex align-items-center">
-                                    <img class="rounded-circle flex-shrink-0" src="img/user.jpg" alt="" style="width: 45px; height: 45px;">
+                                    <div class="rounded flex-shrink-0 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; background: #FFF5F3;">
+                                        <i class="fas fa-drum fa-2x text-primary"></i>
+                                    </div>
                                     <div class="ms-3">
-                                        <h6 class="text-primary mb-1">Jhon Doe</h6>
-                                        <small>CEO & Founder</small>
+                                        <h6 class="text-primary mb-1">Cultural Activities</h6>
+                                        <small>Music, Dance & Arts</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-center">
+                                    <div class="rounded flex-shrink-0 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; background: #FFF5F3;">
+                                        <i class="fas fa-laptop-code fa-2x text-primary"></i>
+                                    </div>
+                                    <div class="ms-3">
+                                        <h6 class="text-primary mb-1">Modern Education</h6>
+                                        <small>Tech-Driven Learning</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-center">
+                                    <div class="rounded flex-shrink-0 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; background: #FFF5F3;">
+                                        <i class="fas fa-comments fa-2x text-primary"></i>
+                                    </div>
+                                    <div class="ms-3">
+                                        <h6 class="text-primary mb-1">Language Skills</h6>
+                                        <small>English & Indigenous</small>
                                     </div>
                                 </div>
                             </div>
@@ -159,10 +184,8 @@
                         <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
                             <div class="h-100 d-flex flex-column justify-content-center p-5">
                                 <h1 class="mb-4">Become A Teacher</h1>
-                                <p class="mb-4">Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu diam amet diam et eos.
-                                    Clita erat ipsum et lorem et sit, sed stet lorem sit clita duo justo magna dolore erat amet
-                                </p>
-                                <a class="btn btn-primary py-3 px-5" href="">Get Started Now<i class="fa fa-arrow-right ms-2"></i></a>
+                                <p class="mb-4">Join our team of dedicated educators at Bloomers Land School. We offer competitive packages, professional development opportunities, and a supportive teaching environment that values innovation and cultural excellence.</p>
+                                <a class="btn btn-primary py-3 px-5" href="">Apply Now<i class="fa fa-arrow-right ms-2"></i></a>
                             </div>
                         </div>
                     </div>
@@ -177,7 +200,7 @@
             <div class="container">
                 <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
                     <h1 class="mb-3">School Classes</h1>
-                    <p>Eirmod sed ipsum dolor sit rebum labore magna erat. Tempor ut dolore lorem kasd vero ipsum sit eirmod sit. Ipsum diam justo sed rebum vero dolor duo.</p>
+                    <p>At Bloomers Land School, our classes are thoughtfully designed to provide comprehensive education from Early Years to Primary levels. We maintain small class sizes to ensure personalized attention, following both the Nigerian and British curriculum standards. Our approach combines academic excellence with character development, preparing students for future success.</p>
                 </div>
                 <div class="row g-4">
                     <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">

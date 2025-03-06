@@ -1,0 +1,39 @@
+{% extends "templates/bloomers_base.html" %}
+
+{% block content %}
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width: 600px;">
+            <h1 class="mb-3">Cultural Quiz</h1>
+            <p>Test your knowledge about Nigerian culture and traditions!</p>
+        </div>
+        
+        <div class="row g-4" id="quiz-container">
+            <!-- Quiz questions will be loaded here -->
+        </div>
+        
+        <div class="text-center mt-4">
+            <button class="btn btn-primary" onclick="startNewQuiz()">Start New Quiz</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function startNewQuiz() {
+    frappe.call({
+        method: 'bloomers.www.learn.quiz.get_quiz',
+        callback: function(response) {
+            if (response.message && response.message.questions) {
+                displayQuiz(response.message.questions);
+            }
+        }
+    });
+}
+
+function displayQuiz(questions) {
+    // Implementation of quiz display logic
+    const container = document.getElementById('quiz-container');
+    container.innerHTML = questions.replace(/\n/g, '<br>');
+}
+</script>
+{% endblock %}

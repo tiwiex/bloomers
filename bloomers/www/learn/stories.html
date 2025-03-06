@@ -1,0 +1,62 @@
+{% extends "templates/bloomers_base.html" %}
+
+{% block content %}
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width: 600px;">
+            <h1 class="mb-3">Educational Stories</h1>
+            <p>Explore wonderful stories that teach about Nigerian culture and values!</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <select class="form-select mb-3" id="theme">
+                    <option value="Nigerian culture">Nigerian Culture</option>
+                    <option value="traditional values">Traditional Values</option>
+                    <option value="folklore">Folklore</option>
+                    <option value="history">History</option>
+                </select>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <select class="form-select mb-3" id="age-group">
+                    <option value="5-7 years">5-7 years</option>
+                    <option value="8-10 years">8-10 years</option>
+                    <option value="11-12 years">11-12 years</option>
+                </select>
+            </div>
+            <div class="col-lg-4 col-md-12">
+                <button class="btn btn-primary w-100" onclick="generateStory()">Generate Story</button>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="border rounded p-4" id="story-container">
+                    <p class="text-center">Click the button above to generate a story!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function generateStory() {
+    const theme = document.getElementById('theme').value;
+    const ageGroup = document.getElementById('age-group').value;
+    
+    frappe.call({
+        method: 'bloomers.www.learn.stories.generate_story',
+        args: {
+            theme: theme,
+            age_group: ageGroup
+        },
+        callback: function(response) {
+            if (response.message && response.message.story) {
+                const container = document.getElementById('story-container');
+                container.innerHTML = response.message.story.replace(/\n/g, '<br>');
+            }
+        }
+    });
+}
+</script>
+{% endblock %}

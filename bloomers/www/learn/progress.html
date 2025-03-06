@@ -1,0 +1,114 @@
+{% extends "templates/bloomers_base.html" %}
+
+{% block content %}
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width: 600px;">
+            <h1 class="mb-3">Learning Progress</h1>
+            <p>Track your journey through Nigerian culture, language, and more!</p>
+        </div>
+
+        <!-- Progress Overview Cards -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <h3 class="card-title" id="quizScore">-</h3>
+                        <p class="card-text">Quiz Average Score</p>
+                        <div class="progress">
+                            <div class="progress-bar" id="quizProgress" role="progressbar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <h3 class="card-title" id="storiesRead">-</h3>
+                        <p class="card-text">Stories Read</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <h3 class="card-title" id="mathSessions">-</h3>
+                        <p class="card-text">Math Practice Sessions</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <h3 class="card-title" id="languageSessions">-</h3>
+                        <p class="card-text">Language Sessions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activities -->
+        <div class="row">
+            <div class="col-12">
+                <h2 class="mb-4">Recent Activities</h2>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Activity</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentActivities">
+                            <!-- Activities will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+frappe.ready(() => {
+    // Load progress data
+    frappe.call({
+        method: 'bloomers.www.learn.progress.get_learning_progress',
+        callback: function(response) {
+            if (response.message) {
+                const data = response.message;
+                
+                // Update progress cards
+                document.getElementById('quizScore').textContent = data.quiz_avg_score + '%';
+                document.getElementById('quizProgress').style.width = data.quiz_avg_score + '%';
+                document.getElementById('storiesRead').textContent = data.stories_read;
+                document.getElementById('mathSessions').textContent = data.math_sessions;
+                document.getElementById('languageSessions').textContent = data.language_sessions;
+            }
+        }
+    });
+
+    // Load recent activities
+    frappe.call({
+        method: 'bloomers.www.learn.progress.get_recent_activities',
+        callback: function(response) {
+            if (response.message) {
+                const activities = response.message;
+                const tbody = document.getElementById('recentActivities');
+                
+                activities.forEach(activity => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${activity.interaction_type}</td>
+                        <td>${frappe.datetime.prettyDate(activity.timestamp)}</td>
+                        <td><span class="badge bg-${activity.status === 'Success' ? 'success' : 'danger'}">${activity.status}</span></td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

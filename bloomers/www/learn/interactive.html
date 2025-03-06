@@ -1,0 +1,34 @@
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+            <h1 class="mb-3">Story Buddy</h1>
+            <p>Create your own stories with our AI friend! Choose characters from Nigerian folktales and watch your story come to life.</p>
+        </div>
+        <div class="story-creator p-4 rounded bg-light">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label>Choose your main character:</label>
+                        <select class="form-control" id="character">
+                            <option>Tortoise (Ijapa)</option>
+                            <option>Ananse the Spider</option>
+                            <option>The Wise King</option>
+                        </select>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label>What kind of story would you like?</label>
+                        <select class="form-control" id="storyType">
+                            <option>Adventure</option>
+                            <option>Moral lesson</option>
+                            <option>Educational</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="generateStory()">Create My Story!</button>
+                </div>
+                <div class="col-md-6">
+                    <div id="storyOutput" class="p-3 border rounded"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
