@@ -269,3 +269,11 @@ response_headers = [
     ('Referrer-Policy', 'same-origin'),
     ('Content-Security-Policy', csp_policy)
 ]
+
+def update_website_context(context):
+    context["http_headers"] = {
+        "Content-Security-Policy": "default-src 'self'; script-src 'self' https://trusted-cdn.com;",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "X-XSS-Protection": "1; mode=block"
+    }
