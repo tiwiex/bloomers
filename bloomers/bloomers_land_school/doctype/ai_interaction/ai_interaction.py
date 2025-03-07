@@ -1,7 +1,6 @@
 import frappe
 from frappe.model.document import Document
-from openai import OpenAI
-import json
+from ...utils.ai_client import AIClientFactory
 
 class AIInteraction(Document):
     def before_insert(self):
@@ -10,22 +9,14 @@ class AIInteraction(Document):
     
     def generate_response(self):
         try:
-            client = OpenAI(api_key=frappe.conf.openai_key)
-            
-            response = client.chat.completions.create(
-                model="gpt-4",
-                messages=[{
-                    "role": "system",
-                    "content": self.get_system_prompt()
-                }, {
-                    "role": "user",
-                    "content": self.prompt
-                }],
-                temperature=0.7
+            client = AIClientFactory.get_client()
+            result = client.generate_completion(
+                system_prompt=self.get_system_prompt(),
+                user_prompt=self.prompt
             )
             
-            self.response = response.choices[0].message.content
-            self.tokens_used = response.usage.total_tokens
+            self.response = result["content"]
+            self.tokens_used = result["tokens_used"]
             self.status = "Success"
             
         except Exception as e:

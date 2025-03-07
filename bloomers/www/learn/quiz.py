@@ -1,16 +1,21 @@
 import frappe
 from openai import OpenAI
+from bloomers.bloomers_land_school.utils.settings import get_bloomers_settings
 
 def generate_cultural_quiz():
-    client = OpenAI(api_key=frappe.conf.openai_key)
+    settings = get_bloomers_settings()
+    client = OpenAI(
+        api_key=settings.openai_api_key,
+        organization=settings.openai_organization_id
+    )
     
-    # Generate quiz questions about Nigerian culture
     response = client.chat.completions.create(
-        model="gpt-4",
+        model=settings.default_model or "gpt-4",
         messages=[{
             "role": "system",
             "content": "Generate 5 age-appropriate quiz questions about Nigerian culture, traditions, and history for primary school students."
         }],
+        max_tokens=settings.max_tokens or 2000,
         temperature=0.7
     )
     

@@ -1,0 +1,202 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2024-01-01 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "school_info_section",
+  "school_name",
+  "school_address",
+  "contact_email",
+  "contact_phone",
+  "column_break_5",
+  "school_logo",
+  "favicon",
+  "social_media_section",
+  "facebook_url",
+  "twitter_url",
+  "instagram_url",
+  "linkedin_url",
+  "youtube_url",
+  "api_settings_section",
+  "ai_provider",
+  "openai_settings_section",
+  "openai_api_key",
+  "openai_organization_id",
+  "openai_model",
+  "deepseek_settings_section",
+  "deepseek_api_key",
+  "deepseek_model",
+  "common_settings_section",
+  "max_tokens",
+  "enable_api_key_encryption"
+ ],
+ "fields": [
+  {
+   "fieldname": "school_info_section",
+   "fieldtype": "Section Break",
+   "label": "School Information"
+  },
+  {
+   "fieldname": "school_name",
+   "fieldtype": "Data",
+   "label": "School Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "school_address",
+   "fieldtype": "Small Text",
+   "label": "School Address"
+  },
+  {
+   "fieldname": "contact_email",
+   "fieldtype": "Data",
+   "label": "Contact Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "contact_phone",
+   "fieldtype": "Data",
+   "label": "Contact Phone"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "school_logo",
+   "fieldtype": "Attach Image",
+   "label": "School Logo"
+  },
+  {
+   "fieldname": "favicon",
+   "fieldtype": "Attach Image",
+   "label": "Favicon"
+  },
+  {
+   "fieldname": "social_media_section",
+   "fieldtype": "Section Break",
+   "label": "Social Media"
+  },
+  {
+   "fieldname": "facebook_url",
+   "fieldtype": "Data",
+   "label": "Facebook URL"
+  },
+  {
+   "fieldname": "twitter_url",
+   "fieldtype": "Data",
+   "label": "Twitter URL"
+  },
+  {
+   "fieldname": "instagram_url",
+   "fieldtype": "Data",
+   "label": "Instagram URL"
+  },
+  {
+   "fieldname": "linkedin_url",
+   "fieldtype": "Data",
+   "label": "LinkedIn URL"
+  },
+  {
+   "fieldname": "youtube_url",
+   "fieldtype": "Data",
+   "label": "YouTube URL"
+  },
+  {
+   "fieldname": "api_settings_section",
+   "fieldtype": "Section Break",
+   "label": "API Settings"
+  },
+  {
+   "fieldname": "ai_provider",
+   "fieldtype": "Select",
+   "label": "AI Provider",
+   "options": "OpenAI\nDeepSeek",
+   "default": "OpenAI",
+   "reqd": 1
+  },
+  {
+   "fieldname": "openai_settings_section",
+   "fieldtype": "Section Break",
+   "label": "OpenAI Settings",
+   "depends_on": "eval:doc.ai_provider=='OpenAI'"
+  },
+  {
+   "fieldname": "openai_api_key",
+   "fieldtype": "Password",
+   "label": "OpenAI API Key"
+  },
+  {
+   "fieldname": "openai_organization_id",
+   "fieldtype": "Data",
+   "label": "OpenAI Organization ID"
+  },
+  {
+   "fieldname": "openai_model",
+   "fieldtype": "Select",
+   "label": "OpenAI Model",
+   "options": "gpt-4\ngpt-3.5-turbo",
+   "default": "gpt-4"
+  },
+  {
+   "fieldname": "deepseek_settings_section",
+   "fieldtype": "Section Break",
+   "label": "DeepSeek Settings",
+   "depends_on": "eval:doc.ai_provider=='DeepSeek'"
+  },
+  {
+   "fieldname": "deepseek_api_key",
+   "fieldtype": "Password",
+   "label": "DeepSeek API Key"
+  },
+  {
+   "fieldname": "deepseek_model",
+   "fieldtype": "Select",
+   "label": "DeepSeek Model",
+   "options": "deepseek-chat\ndeepseek-coder",
+   "default": "deepseek-chat"
+  },
+  {
+   "fieldname": "common_settings_section",
+   "fieldtype": "Section Break",
+   "label": "Common Settings"
+  },
+  {
+   "fieldname": "max_tokens",
+   "fieldtype": "Int",
+   "label": "Max Tokens",
+   "default": 2000
+  },
+  {
+   "fieldname": "enable_api_key_encryption",
+   "fieldtype": "Check",
+   "label": "Enable API Key Encryption",
+   "default": 1
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2024-01-01 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Bloomers Land School",
+ "name": "Bloomers Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

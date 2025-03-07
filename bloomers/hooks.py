@@ -242,3 +242,30 @@ app_license = "mit"
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
+# More detailed Content Security Policy
+csp_policy = "; ".join([
+    "default-src 'self'",
+    # Allows inline styles and scripts (needed for Frappe)
+    "script-src 'self' 'unsafe-inline' 'unsafe-eval' *.googleapis.com cdn.jsdelivr.net",
+    # Style sources
+    "style-src 'self' 'unsafe-inline' *.googleapis.com cdn.jsdelivr.net",
+    # Font sources
+    "font-src 'self' data: *.googleapis.com *.gstatic.com",
+    # Image sources
+    "img-src 'self' data: blob: *.googleapis.com",
+    # Form actions
+    "form-action 'self'",
+    # Connect sources for websockets and AJAX
+    "connect-src 'self' wss:",
+    # Frame sources
+    "frame-src 'self' *.youtube.com"
+])
+
+response_headers = [
+    ('X-Frame-Options', 'SAMEORIGIN'),
+    ('X-Content-Type-Options', 'nosniff'),
+    ('X-XSS-Protection', '1; mode=block'),
+    ('Strict-Transport-Security', 'max-age=31536000; includeSubDomains'),
+    ('Referrer-Policy', 'same-origin'),
+    ('Content-Security-Policy', csp_policy)
+]
