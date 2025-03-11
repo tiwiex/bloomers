@@ -245,20 +245,13 @@ app_license = "mit"
 # More detailed Content Security Policy
 csp_policy = "; ".join([
     "default-src 'self'",
-    # Allows inline styles and scripts (needed for Frappe)
-    "script-src 'self' 'unsafe-inline' 'unsafe-eval' *.googleapis.com cdn.jsdelivr.net",
-    # Style sources
-    "style-src 'self' 'unsafe-inline' *.googleapis.com cdn.jsdelivr.net",
-    # Font sources
+    "script-src 'self' *.googleapis.com cdn.jsdelivr.net",
+    "style-src 'self' *.googleapis.com cdn.jsdelivr.net",
     "font-src 'self' data: *.googleapis.com *.gstatic.com",
-    # Image sources
     "img-src 'self' data: blob: *.googleapis.com",
-    # Form actions
     "form-action 'self'",
-    # Connect sources for websockets and AJAX
     "connect-src 'self' wss:",
-    # Frame sources
-    "frame-src 'self' *.youtube.com"
+    "frame-src 'self' https://www.youtube.com"
 ])
 
 response_headers = [
@@ -267,13 +260,16 @@ response_headers = [
     ('X-XSS-Protection', '1; mode=block'),
     ('Strict-Transport-Security', 'max-age=31536000; includeSubDomains'),
     ('Referrer-Policy', 'same-origin'),
-    ('Content-Security-Policy', csp_policy)
+    ('Content-Security-Policy', csp_policy),
+    ('Permissions-Policy', 'geolocation=(), microphone=(), camera=()')
 ]
 
 def update_website_context(context):
     context["http_headers"] = {
-        "Content-Security-Policy": "default-src 'self'; script-src 'self' https://trusted-cdn.com;",
+        "Content-Security-Policy": "default-src 'self'; script-src 'self' https://trusted-cdn.com; object-src 'none'; base-uri 'self';",
         "X-Content-Type-Options": "nosniff",
         "X-Frame-Options": "DENY",
-        "X-XSS-Protection": "1; mode=block"
+        "X-XSS-Protection": "1; mode=block",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "Referrer-Policy": "no-referrer-when-downgrade"
     }
