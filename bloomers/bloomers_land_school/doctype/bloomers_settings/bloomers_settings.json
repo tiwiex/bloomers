@@ -1,184 +1,75 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2024-01-01 10:00:00.000000",
+ "creation": "2023-06-01 10:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "school_info_section",
-  "school_name",
-  "school_address",
-  "contact_email",
-  "contact_phone",
-  "column_break_5",
-  "school_logo",
-  "favicon",
-  "social_media_section",
-  "facebook_url",
-  "twitter_url",
-  "instagram_url",
-  "linkedin_url",
-  "youtube_url",
   "api_settings_section",
-  "ai_provider",
-  "openai_settings_section",
   "openai_api_key",
-  "openai_organization_id",
-  "openai_model",
-  "deepseek_settings_section",
   "deepseek_api_key",
-  "deepseek_model",
-  "common_settings_section",
-  "max_tokens",
-  "enable_api_key_encryption"
+  "default_api_provider",
+  "story_settings_section",
+  "default_story_length",
+  "quiz_settings_section",
+  "default_quiz_questions"
  ],
  "fields": [
-  {
-   "fieldname": "school_info_section",
-   "fieldtype": "Section Break",
-   "label": "School Information"
-  },
-  {
-   "fieldname": "school_name",
-   "fieldtype": "Data",
-   "label": "School Name",
-   "reqd": 1
-  },
-  {
-   "fieldname": "school_address",
-   "fieldtype": "Small Text",
-   "label": "School Address"
-  },
-  {
-   "fieldname": "contact_email",
-   "fieldtype": "Data",
-   "label": "Contact Email",
-   "options": "Email"
-  },
-  {
-   "fieldname": "contact_phone",
-   "fieldtype": "Data",
-   "label": "Contact Phone"
-  },
-  {
-   "fieldname": "column_break_5",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "school_logo",
-   "fieldtype": "Attach Image",
-   "label": "School Logo"
-  },
-  {
-   "fieldname": "favicon",
-   "fieldtype": "Attach Image",
-   "label": "Favicon"
-  },
-  {
-   "fieldname": "social_media_section",
-   "fieldtype": "Section Break",
-   "label": "Social Media"
-  },
-  {
-   "fieldname": "facebook_url",
-   "fieldtype": "Data",
-   "label": "Facebook URL"
-  },
-  {
-   "fieldname": "twitter_url",
-   "fieldtype": "Data",
-   "label": "Twitter URL"
-  },
-  {
-   "fieldname": "instagram_url",
-   "fieldtype": "Data",
-   "label": "Instagram URL"
-  },
-  {
-   "fieldname": "linkedin_url",
-   "fieldtype": "Data",
-   "label": "LinkedIn URL"
-  },
-  {
-   "fieldname": "youtube_url",
-   "fieldtype": "Data",
-   "label": "YouTube URL"
-  },
   {
    "fieldname": "api_settings_section",
    "fieldtype": "Section Break",
    "label": "API Settings"
   },
   {
-   "fieldname": "ai_provider",
-   "fieldtype": "Select",
-   "label": "AI Provider",
-   "options": "OpenAI\nDeepSeek",
-   "default": "OpenAI",
-   "reqd": 1
-  },
-  {
-   "fieldname": "openai_settings_section",
-   "fieldtype": "Section Break",
-   "label": "OpenAI Settings",
-   "depends_on": "eval:doc.ai_provider=='OpenAI'"
-  },
-  {
    "fieldname": "openai_api_key",
    "fieldtype": "Password",
-   "label": "OpenAI API Key"
-  },
-  {
-   "fieldname": "openai_organization_id",
-   "fieldtype": "Data",
-   "label": "OpenAI Organization ID"
-  },
-  {
-   "fieldname": "openai_model",
-   "fieldtype": "Select",
-   "label": "OpenAI Model",
-   "options": "gpt-4\ngpt-3.5-turbo",
-   "default": "gpt-4"
-  },
-  {
-   "fieldname": "deepseek_settings_section",
-   "fieldtype": "Section Break",
-   "label": "DeepSeek Settings",
-   "depends_on": "eval:doc.ai_provider=='DeepSeek'"
+   "label": "OpenAI API Key",
+   "description": "Your OpenAI API key for generating content"
   },
   {
    "fieldname": "deepseek_api_key",
    "fieldtype": "Password",
-   "label": "DeepSeek API Key"
+   "label": "DeepSeek API Key",
+   "description": "Your DeepSeek API key for generating content"
   },
   {
-   "fieldname": "deepseek_model",
+   "fieldname": "default_api_provider",
    "fieldtype": "Select",
-   "label": "DeepSeek Model",
-   "options": "deepseek-chat\ndeepseek-coder",
-   "default": "deepseek-chat"
+   "label": "Default API Provider",
+   "options": "OpenAI\nDeepSeek",
+   "default": "OpenAI",
+   "description": "The default AI provider to use for content generation"
   },
   {
-   "fieldname": "common_settings_section",
+   "fieldname": "story_settings_section",
    "fieldtype": "Section Break",
-   "label": "Common Settings"
+   "label": "Story Settings"
   },
   {
-   "fieldname": "max_tokens",
+   "fieldname": "default_story_length",
+   "fieldtype": "Select",
+   "label": "Default Story Length",
+   "options": "Short\nMedium\nLong",
+   "default": "Medium",
+   "description": "The default length for generated stories"
+  },
+  {
+   "fieldname": "quiz_settings_section",
+   "fieldtype": "Section Break",
+   "label": "Quiz Settings"
+  },
+  {
+   "fieldname": "default_quiz_questions",
    "fieldtype": "Int",
-   "label": "Max Tokens",
-   "default": 2000
-  },
-  {
-   "fieldname": "enable_api_key_encryption",
-   "fieldtype": "Check",
-   "label": "Enable API Key Encryption",
-   "default": 1
+   "label": "Default Quiz Questions",
+   "default": 5,
+   "description": "The default number of questions for generated quizzes"
   }
  ],
+ "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2024-01-01 10:00:00.000000",
+ "modified": "2023-06-01 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Bloomers Land School",
  "name": "Bloomers Settings",

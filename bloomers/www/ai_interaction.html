@@ -1,0 +1,143 @@
+{% extends "templates/bloomers_base.html" %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ frappe.session.csrf_token }}">
+    <title>AI Interaction</title>
+    <link rel="stylesheet" href="/assets/bloomers/css/ai_interaction.css">
+    <style>
+        .api-verification {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .btn-primary {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #45a049;
+        }
+        
+        .btn-success {
+            background-color: #2196F3;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #0b7dda;
+        }
+        
+        .btn-info {
+            background-color: #9C27B0;
+            color: white;
+        }
+        
+        .btn-info:hover {
+            background-color: #7B1FA2;
+        }
+        
+        .btn-warning {
+            background-color: #FF9800;
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background-color: #e68a00;
+        }
+        
+        .story-content {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="ai-container">
+        <h1>AI Interaction</h1>
+        
+        <div class="interaction-form">
+            <h2>Ask the AI</h2>
+            <div class="form-group">
+                <label for="interaction-type">Interaction Type:</label>
+                <select id="interaction-type">
+                    <option value="Story">Story</option>
+                    <option value="Quiz">Quiz</option>
+                    <option value="Math Tutor">Math Tutor</option>
+                    <option value="Language Learning">Language Learning</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="prompt">Your Prompt:</label>
+                <textarea id="prompt" rows="4" placeholder="Enter your prompt here..."></textarea>
+            </div>
+            <button id="submit-btn">Submit</button>
+            <div class="api-verification">
+                <h2>API Verification</h2>
+                <div class="button-group">
+                    <button id="check-bloomers-settings-btn" type="button" class="btn btn-primary">Check Bloomers Settings</button>
+                    <button id="test-openai-simple-btn" type="button" class="btn btn-success">Test OpenAI (Simple)</button>
+                    <button id="test-openai-api-btn" type="button" class="btn btn-success">Test OpenAI (All Models)</button>
+                    <button id="test-huggingface-simple-btn" type="button" class="btn btn-info">Test Hugging Face (Simple)</button>
+                    <button id="test-huggingface-minimal-btn" type="button" class="btn btn-info">Test Hugging Face (Minimal)</button>
+                    <button id="test-huggingface-urllib-btn" type="button" class="btn btn-info">Test Hugging Face (urllib)</button>
+                    <button id="test-huggingface-api-btn" type="button" class="btn btn-info">Test Hugging Face (All Models)</button>
+                    <button id="test-local-story-btn" type="button" class="btn btn-warning">Test Local Story Generator</button>
+                    <button id="populate-stories-btn" type="button" class="btn btn-warning">Populate Stories</button>
+                    <button id="verify-api-btn" type="button" class="btn btn-primary">Verify DeepSeek API</button>
+                    <button id="check-models-btn" type="button" class="btn btn-primary">Check Models</button>
+                    <button id="test-models-btn" type="button" class="btn btn-primary">Test Models</button>
+                    <button id="test-free-tier-models-btn" type="button" class="btn btn-primary">Test Free Tier Models</button>
+                    <button id="check-usage-btn" type="button" class="btn btn-primary">Check Usage</button>
+                    <button id="check-key-format-btn" type="button" class="btn btn-primary">Check Key Format</button>
+                    <button id="check-account-btn" type="button" class="btn btn-primary">Check Account</button>
+                    <button id="check-settings-btn" type="button" class="btn btn-primary">Check Settings</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="response-container" style="display: none;">
+            <h2>AI Response</h2>
+            <div id="response-text"></div>
+        </div>
+        
+        <div class="history-container">
+            <h2>Your Interaction History</h2>
+            <div id="history-list">
+                <!-- Interaction history will be loaded here -->
+                <p>Loading history...</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/assets/bloomers/js/ai_interaction.js"></script>
+</body>
+</html> 
+{% endblock %}

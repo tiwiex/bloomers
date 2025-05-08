@@ -273,3 +273,14 @@ def update_website_context(context):
         "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
         "Referrer-Policy": "no-referrer-when-downgrade"
     }
+
+# Workspace
+workspace_info = {
+    "Bloomers Land School": {
+        "category": "Modules",
+        "icon": "education",
+        "module": "Bloomers Land School",
+        "type": "module",
+        "label": "Bloomers Land School"
+    }
+}
