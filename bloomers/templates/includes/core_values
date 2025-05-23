@@ -1,0 +1,60 @@
+<!-- Core Values Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+            <h1 class="mb-4">Our Core Values</h1>
+            <p class="mb-5">At Bloomersland, we nurture these essential values in every child, helping them grow into well-rounded individuals.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="bg-light rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 90px; height: 90px; margin: 0 auto; background-color: #FFF4E0 !important;">
+                    <i class="fas fa-paint-brush fa-3x" style="color: #FF6B6B;"></i>
+                </div>
+                <h5 class="text-center mb-3">Beauty</h5>
+            </div>
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
+                <div class="bg-light rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 90px; height: 90px; margin: 0 auto; background-color: #FFE8E8 !important;">
+                    <i class="fas fa-heart fa-3x" style="color: #FF2E63;"></i>
+                </div>
+                <h5 class="text-center mb-3">Love</h5>
+            </div>
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="bg-light rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 90px; height: 90px; margin: 0 auto; background-color: #E8F9FD !important;">
+                    <i class="fas fa-lightbulb fa-3x" style="color: #00A8CC;"></i>
+                </div>
+                <h5 class="text-center mb-3">Openmindedness</h5>
+            </div>
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.4s">
+                <div class="bg-light rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 90px; height: 90px; margin: 0 auto; background-color: #FFF5B7 !important;">
+                    <i class="fas fa-sun fa-3x" style="color: #FFC93C;"></i>
+                </div>
+                <h5 class="text-center mb-3">Optimism</h5>
+            </div>
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
+                <div class="bg-light rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 90px; height: 90px; margin: 0 auto; background-color: #E8F6F3 !important;">
+                    <i class="fas fa-globe fa-3x" style="color: #1B9C85;"></i>
+                </div>
+                <h5 class="text-center mb-3">Multi Culturalism</h5>
+            </div>
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="bg-light rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 90px; height: 90px; margin: 0 auto; background-color: #F0EFF4 !important;">
+                    <i class="fas fa-balance-scale fa-3x" style="color: #7E57C2;"></i>
+                </div>
+                <h5 class="text-center mb-3">Equality</h5>
+            </div>
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.4s">
+                <div class="bg-light rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 90px; height: 90px; margin: 0 auto; background-color: #F8EDED !important;">
+                    <i class="fas fa-star fa-3x" style="color: #FF9F1C;"></i>
+                </div>
+                <h5 class="text-center mb-3">Righteousness</h5>
+            </div>
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                <div class="bg-light rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 90px; height: 90px; margin: 0 auto; background-color: #F0F5F9 !important;">
+                    <i class="fas fa-user-circle fa-3x" style="color: #4B6587;"></i>
+                </div>
+                <h5 class="text-center mb-3">Self Awareness</h5>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Core Values End -->
