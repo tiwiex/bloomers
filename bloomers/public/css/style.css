@@ -501,3 +501,26 @@ h6,
     padding-right: 0;
     border-right: none;
 }
+
+/* Founder Section */
+.founder-img {
+    width: 250px;
+    height: 250px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+.founder-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.founder-heading {
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
