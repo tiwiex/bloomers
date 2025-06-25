@@ -436,6 +436,12 @@ h6,
 .footer {
     background-color: #0a409f !important;
     color: #ffffff !important;
+    padding-top: 2rem !important;
+}
+
+.footer .container.py-5 {
+    padding-top: 1rem !important;
+    padding-bottom: 3rem !important;
 }
 
 .footer .btn.btn-social {
@@ -523,8 +529,8 @@ h6,
 
 /* Founder Section */
 .founder-img {
-    width: 250px;
-    height: 250px;
+    width: 400px;
+    height: 400px;
     margin: 0 auto;
     position: relative;
     overflow: hidden;
@@ -538,10 +544,19 @@ h6,
     display: block;
 }
 
-.founder-heading {
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
+.founder-text {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.founder-text h4 {
+    margin-bottom: 5px;
+    color: #222;
+}
+
+.founder-text p {
+    margin-bottom: 0;
+    color: #666;
 }
 
 /* Contact Section Icons */
@@ -589,4 +604,18 @@ h6,
 .core-values-icon:hover i {
     transform: scale(1.1);
     transition: transform 0.3s ease;
+}
+
+@media (max-width: 576px) {
+    .founder-img {
+        width: 80vw;
+        height: 80vw;
+        max-width: 300px;
+        max-height: 300px;
+    }
+    .founder-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
 }
