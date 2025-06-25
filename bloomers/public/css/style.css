@@ -649,9 +649,12 @@ h6,
 @media (max-width: 768px) {
     .slider-subtitle-bottom {
         bottom: 20px;
-        font-size: 1.1rem !important;
+        font-size: 1.3rem !important;
         padding-left: 10px;
         padding-right: 10px;
+        -webkit-text-stroke: 0.5px #000;
+        text-stroke: 0.5px #000;
+        -webkit-text-fill-color: #ead14d;
     }
 }
 
@@ -660,6 +663,15 @@ h6,
 .slider-subtitle-bottom {
     font-family: 'Baloo 2', cursive !important;
     color: #ead14d !important;
-    -webkit-text-stroke: 2px #000;
-    text-stroke: 2px #000;
+    -webkit-text-stroke: 1px #000;
+    text-stroke: 1px #000;
+    -webkit-text-fill-color: #ead14d;
+}
+
+p {
+    font-family: 'Quicksand', sans-serif !important;
+}
+
+.container-xxl h5.text-center {
+    font-family: 'Fredoka', sans-serif !important;
 }
