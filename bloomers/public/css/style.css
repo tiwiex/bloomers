@@ -1,8 +1,17 @@
 /********** Template CSS **********/
 :root {
     --primary: #0196d3;
+    --primary-light: #4db8ff;
+    --primary-dark: #0066a3;
     --light: #FFF5F3;
     --dark: #103741;
+    --yellow: #ffd700;
+    --yellow-light: #fff2cc;
+    --yellow-dark: #ffb300;
+    --fun-blue: #87ceeb;
+    --fun-pink: #ffb6c1;
+    --fun-green: #98fb98;
+    --fun-orange: #ffa500;
 }
 
 .back-to-top {
@@ -31,17 +40,24 @@
 
 /*** Button ***/
 .btn {
-    font-weight: 500;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 600;
     transition: .5s;
+    border-radius: 25px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 .btn.btn-primary {
     color: #FFFFFF;
+    background: linear-gradient(45deg, var(--primary), var(--primary-light));
+    border: none;
 }
 
 .btn.btn-primary:hover {
-    background-color: #0a409f !important;
-    border-color: #0a409f !important;
+    background: linear-gradient(45deg, var(--primary-dark), var(--primary)) !important;
+    border-color: var(--primary-dark) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
 }
 
 .btn-square {
@@ -86,19 +102,23 @@ h4,
 .display-4,
 .display-5,
 .display-6 {
-    font-family: 'Lobster Two', cursive;
+    font-family: 'Fredoka One', cursive;
     font-weight: 700;
+    color: var(--primary-dark);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 h5,
 h6,
 .h5,
 .h6 {
+    font-family: 'Comic Neue', cursive;
     font-weight: 600;
+    color: var(--primary);
 }
 
 .font-secondary {
-    font-family: 'Lobster Two', cursive;
+    font-family: 'Fredoka One', cursive;
 }
 
 
@@ -106,13 +126,17 @@ h6,
 .navbar .navbar-nav .nav-link {
     padding: 30px 15px;
     color: var(--dark);
-    font-weight: 500;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 600;
     outline: none;
+    transition: all 0.3s ease;
 }
 
 .navbar .navbar-nav .nav-link:hover,
 .navbar .navbar-nav .nav-link.active {
     color: var(--primary);
+    transform: scale(1.05);
+    text-shadow: 0 0 10px rgba(1, 150, 211, 0.3);
 }
 
 .navbar.sticky-top {
@@ -250,8 +274,44 @@ h6,
     background-size: cover;
 }
 
+/* Enhanced Breadcrumb Styling */
+.breadcrumb {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    padding: 15px 0;
+    margin-bottom: 0;
+}
+
+.breadcrumb-item {
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.breadcrumb-item a {
+    color: var(--yellow) !important;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.breadcrumb-item a:hover {
+    color: #ffffff !important;
+    text-shadow: 0 0 10px var(--yellow);
+    transform: scale(1.05);
+}
+
+.breadcrumb-item.active {
+    color: #ffffff !important;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
 .breadcrumb-item + .breadcrumb-item::before {
-    color: rgba(255, 255, 255, .5);
+    color: var(--yellow) !important;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    margin: 0 10px;
 }
 
 
@@ -259,12 +319,14 @@ h6,
 .facility-item .facility-icon {
     position: relative;
     margin: 0 auto;
-    width: 100px;
-    height: 100px;
-    border-radius: 100px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    transition: all 0.4s ease;
 }
 
 .facility-item .facility-icon::before {
@@ -274,7 +336,8 @@ h6,
     height: 100%;
     top: 0;
     left: 0;
-    background: rgba(255, 255, 255, .9);
+    background: linear-gradient(135deg, rgba(255, 255, 255, .95), rgba(255, 248, 220, .9));
+    border-radius: 50%;
     transition: .5s;
     z-index: 1;
 }
@@ -282,32 +345,38 @@ h6,
 .facility-item .facility-icon span {
     position: absolute;
     content: "";
-    width: 15px;
-    height: 30px;
-    top: 0;
-    left: 0;
+    width: 20px;
+    height: 40px;
+    top: -5px;
+    left: -5px;
     border-radius: 50%;
+    background: var(--yellow);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 .facility-item .facility-icon span:last-child {
     left: auto;
-    right: 0;
+    right: -5px;
+    background: var(--fun-pink);
 }
 
 .facility-item .facility-icon i {
     position: relative;
     z-index: 2;
+    font-size: 3.5rem;
+    transition: all 0.3s ease;
 }
 
 .facility-item .facility-text {
     position: relative;
     min-height: 250px;
     padding: 30px;
-    border-radius: 100%;
+    border-radius: 30px;
     display: flex;
     text-align: center;
     justify-content: center;
     flex-direction: column;
+    font-family: 'Comic Neue', cursive;
 }
 
 .facility-item .facility-text::before {
@@ -317,7 +386,8 @@ h6,
     height: 100%;
     top: 0;
     left: 0;
-    background: rgba(255, 255, 255, .9);
+    background: linear-gradient(135deg, rgba(255, 255, 255, .95), rgba(255, 248, 220, .9));
+    border-radius: 30px;
     transition: .5s;
     z-index: 1;
 }
@@ -329,7 +399,16 @@ h6,
 
 .facility-item:hover .facility-icon::before,
 .facility-item:hover .facility-text::before {
-    background: transparent;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+}
+
+.facility-item:hover .facility-icon {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+.facility-item:hover .facility-icon i {
+    transform: scale(1.2) rotate(-5deg);
 }
 
 .facility-item * {
@@ -344,10 +423,40 @@ h6,
 /*** About ***/
 .about-img img {
     transition: .5s;
+    border: 4px solid var(--yellow-light);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
 }
 
 .about-img img:hover {
-    background: var(--primary) !important;
+    transform: scale(1.05) rotate(2deg);
+    border-color: var(--yellow);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Fun styling for the activity icons in about section */
+.about-img .d-flex.align-items-center {
+    transition: all 0.3s ease;
+    border-radius: 15px;
+    padding: 10px;
+}
+
+.about-img .d-flex.align-items-center:hover {
+    background: linear-gradient(135deg, var(--yellow-light), #ffffff);
+    transform: translateX(10px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.about-img .d-flex.align-items-center .rounded {
+    transition: all 0.3s ease;
+}
+
+.about-img .d-flex.align-items-center:hover .rounded {
+    transform: scale(1.1) rotate(5deg);
+    background: var(--yellow) !important;
+}
+
+.about-img .d-flex.align-items-center:hover i {
+    animation: bounce 0.6s ease-in-out;
 }
 
 
@@ -387,6 +496,30 @@ h6,
 .testimonial-carousel {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
+}
+
+.testimonial-item {
+    border-radius: 25px !important;
+    border: 3px solid var(--yellow-light) !important;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    font-family: 'Comic Neue', cursive;
+}
+
+.testimonial-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+    border-color: var(--yellow) !important;
+}
+
+.testimonial-item h4 {
+    color: var(--primary-dark);
+    font-family: 'Fredoka One', cursive;
+}
+
+.testimonial-item p {
+    font-size: 1.1rem;
+    line-height: 1.7;
 }
 
 @media (min-width: 576px) {
@@ -435,9 +568,25 @@ h6,
 
 /*** Footer ***/
 .footer {
-    background-color: #0a409f !important;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary)) !important;
     color: #ffffff !important;
     padding-top: 2rem !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 25% 25%, var(--yellow-light) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, var(--fun-pink) 0%, transparent 50%);
+    opacity: 0.1;
+    pointer-events: none;
 }
 
 .footer .container.py-5 {
@@ -447,20 +596,25 @@ h6,
 
 .footer .btn.btn-social {
     margin-right: 5px;
-    width: 45px;
-    height: 45px;
+    width: 50px;
+    height: 50px;
     display: flex;
     align-items: center;
     justify-content: center;
     color: #FFFFFF;
-    border: 1px solid rgba(255,255,255,0.5);
-    border-radius: 45px;
+    border: 2px solid var(--yellow);
+    border-radius: 50px;
     transition: .3s;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 .footer .btn.btn-social:hover {
-    border-color: var(--primary);
-    background: var(--primary);
+    border-color: var(--yellow);
+    background: var(--yellow);
+    color: var(--primary-dark);
+    transform: scale(1.1) rotate(10deg);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
 }
 
 .footer .btn.btn-link {
@@ -553,11 +707,54 @@ h6,
 .founder-text h4 {
     margin-bottom: 5px;
     color: #222;
+    font-family: 'Fredoka One', cursive;
+    font-weight: 700;
+    color: var(--primary-dark);
 }
 
 .founder-text p {
     margin-bottom: 0;
     color: #666;
+}
+
+.founder-title {
+    font-family: 'Comic Neue', cursive !important;
+    font-weight: 700 !important;
+    color: var(--primary) !important;
+    font-size: 1.2rem !important;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.founder-subtitle {
+    font-family: 'Comic Neue', cursive !important;
+    font-weight: 700 !important;
+    color: var(--primary-dark) !important;
+    font-size: 1.3rem !important;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.mission-heading {
+    font-family: 'Comic Neue', cursive !important;
+    font-weight: 700 !important;
+    color: var(--primary-dark) !important;
+    font-size: 1.3rem !important;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.mission-text {
+    font-family: 'Comic Neue', cursive !important;
+    font-weight: 600 !important;
+    color: #333 !important;
+    font-size: 1.1rem !important;
+    line-height: 1.7 !important;
+}
+
+.founder-description {
+    font-family: 'Comic Neue', cursive !important;
+    font-weight: 600 !important;
+    color: #333 !important;
+    font-size: 1.1rem !important;
+    line-height: 1.7 !important;
 }
 
 /* Contact Section Icons */
@@ -594,17 +791,22 @@ h6,
 /* Core Values Icons */
 .core-values-icon {
     transition: all 0.3s ease;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--yellow-light), #ffffff);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .core-values-icon:hover {
-    transform: rotate(360deg);
+    transform: rotate(360deg) scale(1.05);
     transition: transform 0.6s ease-in-out;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(135deg, var(--yellow), var(--yellow-light));
 }
 
 .core-values-icon:hover i {
-    transform: scale(1.1);
+    transform: scale(1.2);
     transition: transform 0.3s ease;
+    animation: rainbow 2s infinite;
 }
 
 @media (max-width: 576px) {
@@ -622,26 +824,29 @@ h6,
 }
 
 .header-carousel .display-2 {
-    color: #aadcfd !important;
-    -webkit-text-stroke: 1px #000;
-    text-stroke: 1px #000;
+    color: #ffffff !important;
+    font-family: 'Fredoka One', cursive !important;
+    text-shadow: 3px 3px 0px var(--primary-dark), 6px 6px 0px var(--yellow);
+    font-size: 3.5rem;
+    animation: bounce 2s infinite;
 }
+
 .header-carousel .fs-5,
 .header-carousel .fw-medium {
-    font-family: 'Baloo 2', cursive !important;
-    color: #aadcfd !important;
-    -webkit-text-stroke: 1px #000;
-    text-stroke: 1px #000;
+    font-family: 'Comic Neue', cursive !important;
+    color: #ffffff !important;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    font-weight: 700;
+    font-size: 1.3rem;
 }
 
 .header-carousel .fs-5.slider-subtitle-bottom,
 .header-carousel .fw-medium.slider-subtitle-bottom,
 .header-carousel .slider-subtitle-bottom {
-    font-family: 'Chewy', cursive !important;
-    font-size: 2rem !important;
-    color: #aadcfd !important;
-    -webkit-text-stroke: 2px #0a409f;
-    text-stroke: 2px #0a409f;
+    font-family: 'Fredoka One', cursive !important;
+    font-size: 2.5rem !important;
+    color: var(--yellow) !important;
+    text-shadow: 3px 3px 0px var(--primary-dark), 6px 6px 0px #000;
     position: absolute;
     left: 0;
     right: 0;
@@ -651,6 +856,7 @@ h6,
     width: fit-content;
     text-align: center;
     z-index: 2;
+    animation: wiggle 3s ease-in-out infinite;
 }
 
 @media (max-width: 768px) {
@@ -667,9 +873,88 @@ h6,
 }
 
 p {
-    font-family: 'Quicksand', sans-serif !important;
+    font-family: 'Comic Neue', cursive !important;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #333;
 }
 
 .container-xxl h5.text-center {
-    font-family: 'Fredoka', sans-serif !important;
+    font-family: 'Fredoka One', cursive !important;
+    color: var(--primary-dark);
+}
+
+/* Fun animations for child-friendly elements */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes wiggle {
+    0%, 7% {
+        transform: rotateZ(0);
+    }
+    15% {
+        transform: rotateZ(-15deg);
+    }
+    20% {
+        transform: rotateZ(10deg);
+    }
+    25% {
+        transform: rotateZ(-10deg);
+    }
+    30% {
+        transform: rotateZ(6deg);
+    }
+    35% {
+        transform: rotateZ(-4deg);
+    }
+    40%, 100% {
+        transform: rotateZ(0);
+    }
+}
+
+@keyframes rainbow {
+    0% { color: var(--primary); }
+    25% { color: var(--fun-pink); }
+    50% { color: var(--yellow); }
+    75% { color: var(--fun-green); }
+    100% { color: var(--primary); }
+}
+
+/* Apply fun animations to interactive elements */
+.facility-item:hover .facility-icon i {
+    animation: bounce 0.6s ease-in-out;
+}
+
+.btn:hover {
+    animation: wiggle 0.6s ease-in-out;
+}
+
+/* Fun background patterns */
+.container-xxl {
+    position: relative;
+}
+
+.container-xxl::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 20% 80%, var(--yellow-light) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, var(--fun-pink) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, var(--fun-blue) 0%, transparent 50%);
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: -1;
 }
