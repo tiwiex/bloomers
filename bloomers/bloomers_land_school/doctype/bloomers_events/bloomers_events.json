@@ -5,13 +5,14 @@
  "creation": "2024-01-01 10:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "field_order": [
-  "title",
-  "description",
-  "featured_image",
-  "section_break_4",
-  "events_images"
- ],
+  "field_order": [
+   "title",
+   "description",
+   "featured_image",
+   "published",
+   "section_break_4",
+   "events_images"
+  ],
  "fields": [
   {
    "fieldname": "title",
@@ -33,6 +34,13 @@
    "reqd": 1
   },
   {
+   "fieldname": "published",
+   "fieldtype": "Check",
+   "label": "Published",
+   "default": 1,
+   "description": "Check this to make the event visible on the website"
+  },
+  {
    "fieldname": "section_break_4",
    "fieldtype": "Section Break"
   },
@@ -41,7 +49,8 @@
    "fieldtype": "Table",
    "label": "Event Images",
    "options": "Bloomers Event Images",
-   "reqd": 0
+   "reqd": 0,
+   "in_standard_filter": 1
   }
  ],
  "index_web_pages_for_search": 1,

@@ -6,3 +6,23 @@ from frappe.model.document import Document
 
 class BloomersEvents(Document):
     pass
+
+# Website configuration for the doctype
+def get_website_generator_context(context, doc):
+    """Get context for website generation"""
+    context.update({
+        "title": doc.title,
+        "description": doc.description,
+        "featured_image": doc.featured_image
+    })
+    return context
+
+# Set website attributes
+BloomersEvents.website = type('obj', (object,), {
+    'condition_field': 'published',
+    'page_title_field': 'title',
+    'template': 'event_detail.html',
+    'no_cache': 1,
+    'no_sitemap': 0,
+    'sitemap_priority': 0.5
+})
