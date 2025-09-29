@@ -32,15 +32,21 @@ app_license = "mit"
 # web_include_css = "/assets/bloomers/css/bloomers.css"
 # web_include_js = "/assets/bloomers/js/bloomers.js"
 
-# Web Page Routes
-# ---------------
-web_page_routes = [
-    {
-        "route": "/event/<name>",
-        "template": "event_detail.html",
-        "controller": "bloomers_land_school.www.event.get_context"
-    }
+# Website Route Rules
+# -------------------
+website_route_rules = [
+    {"from_route": "/event_details", "to_route": "event_detail"},
+    {"from_route": "/event_details/<name>", "to_route": "event_detail"},
+    # Aliases to avoid breaking old links
+    {"from_route": "/events/<name>", "to_route": "event_detail"},
+    {"from_route": "/event/<name>", "to_route": "event_detail"},
+    {"from_route": "/bloomers-events/<name>", "to_route": "event_detail"},
 ]
+
+# Page Controllers
+page_controllers = {
+    "event_detail": "bloomers.www.event_detail.get_context",
+}
 
 # include custom scss in every website theme (without file extension ".scss")
 # website_theme_scss = "bloomers/public/scss/website"
@@ -78,7 +84,8 @@ doctype_js = {"Bloomers Events" : "bloomers_land_school/doctype/bloomers_events/
 # ----------
 
 # automatically create page for each record of this doctype
-website_generators = ["Bloomers Events"]
+# Disabled to avoid conflicts with explicit www routing
+# website_generators = ["Bloomers Events"]
 
 # Jinja
 # ----------

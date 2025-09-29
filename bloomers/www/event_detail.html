@@ -1,6 +1,13 @@
 {% extends "templates/bloomers_base.html" %}
 
 {% block content %}
+    {% if not event %}
+    <div class="container py-5">
+        <div class="alert alert-warning">
+            Event not found or still building routes. Please refresh after a few seconds.
+        </div>
+    </div>
+    {% else %}
     <!-- Page Header Start -->
     <div class="container-xxl py-5 page-header position-relative mb-5">
         {% if event.featured_image %}
@@ -73,4 +80,5 @@
         </div>
     </div>
     <!-- Event Details End -->
+    {% endif %}
 {% endblock %}
