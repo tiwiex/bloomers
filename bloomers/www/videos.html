@@ -1,0 +1,254 @@
+{% extends "templates/bloomers_base.html" %}
+
+{% block content %}
+    <!-- Page Header Start -->
+    <div class="container-xxl py-5 page-header position-relative mb-5">
+        <img src="/assets/bloomers/img/library.jpg" class="w-100 h-100 position-absolute top-0 start-0" style="object-fit: cover; z-index: -1" alt="Videos at Bloomersland">
+        <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(0, 0, 0, .2)"></div>
+        <div class="container py-5 position-relative">
+            <h1 class="display-2 text-white animated slideInDown mb-4">Videos</h1>
+            <nav aria-label="breadcrumb animated slideInDown">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item text-white active" aria-current="page">Videos</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Videos Content Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+                <h1 class="mb-3">School Videos</h1>
+                <p>Watch our latest videos showcasing school activities, events, and educational content!</p>
+            </div>
+            
+            {% set videos = frappe.get_all("Bloomers Videos", filters={"published": 1}, fields=["name", "title", "description", "youtube_url", "thumbnail_image", "category", "duration", "featured"], order_by="featured desc, creation desc") %}
+            
+            {% if videos %}
+                <!-- Featured Videos Section -->
+                {% set featured_videos = videos | selectattr("featured") | list %}
+                {% if featured_videos %}
+                <div class="mb-5">
+                    <h3 class="mb-4 text-center">Featured Videos</h3>
+                    <div class="row g-4">
+                        {% for video in featured_videos[:3] %}
+                        <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="{{ loop.index * 0.1 }}s">
+                            <div class="card h-100 shadow-sm border-0">
+                                <div class="position-relative">
+                                    {% if video.thumbnail_image %}
+                                    <img src="{{ video.thumbnail_image }}" class="card-img-top" alt="{{ video.title }}" style="height: 200px; object-fit: cover;">
+                                    {% else %}
+                                    {% set video_id = video.youtube_url.split('v=')[1].split('&')[0] if 'v=' in video.youtube_url else '' %}
+                                    <img src="https://img.youtube.com/vi/{{ video_id }}/maxresdefault.jpg" class="card-img-top" alt="{{ video.title }}" style="height: 200px; object-fit: cover;">
+                                    {% endif %}
+                                    <div class="position-absolute top-50 start-50 translate-middle">
+                                        <a href="#" class="btn btn-primary rounded-circle video-play-btn" data-bs-toggle="modal" data-bs-target="#videoModal" data-video-url="{{ video.youtube_url }}">
+                                            <i class="fas fa-play"></i>
+                                        </a>
+                                    </div>
+                                    {% if video.duration %}
+                                    <div class="position-absolute bottom-0 end-0 m-2">
+                                        <span class="badge bg-dark">{{ video.duration }}</span>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ video.title }}</h5>
+                                    <p class="card-text text-muted">
+                                        {% if video.description %}
+                                            {{ video.description[:100] }}{% if video.description|length > 100 %}...{% endif %}
+                                        {% endif %}
+                                    </p>
+                                    {% if video.category %}
+                                    <span class="badge bg-primary">{{ video.category }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- All Videos Section -->
+                <div class="mb-4">
+                    <h3 class="mb-4 text-center">All Videos</h3>
+                    
+                    <!-- Category Filter -->
+                    {% set categories = videos | map(attribute="category") | unique | list %}
+                    {% if categories|length > 1 %}
+                    <div class="text-center mb-4">
+                        <div class="btn-group" role="group" aria-label="Video categories">
+                            <button type="button" class="btn btn-outline-primary active" data-filter="all">All</button>
+                            {% for category in categories %}
+                            <button type="button" class="btn btn-outline-primary" data-filter="{{ category }}">{{ category }}</button>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <div class="row g-4" id="videoGrid">
+                        {% for video in videos %}
+                        <div class="col-lg-4 col-md-6 wow fadeInUp video-item" data-wow-delay="{{ loop.index * 0.1 }}s" data-category="{{ video.category }}">
+                            <div class="card h-100 shadow-sm border-0">
+                                <div class="position-relative">
+                                    {% if video.thumbnail_image %}
+                                    <img src="{{ video.thumbnail_image }}" class="card-img-top" alt="{{ video.title }}" style="height: 200px; object-fit: cover;">
+                                    {% else %}
+                                    {% set video_id = video.youtube_url.split('v=')[1].split('&')[0] if 'v=' in video.youtube_url else '' %}
+                                    <img src="https://img.youtube.com/vi/{{ video_id }}/maxresdefault.jpg" class="card-img-top" alt="{{ video.title }}" style="height: 200px; object-fit: cover;">
+                                    {% endif %}
+                                    <div class="position-absolute top-50 start-50 translate-middle">
+                                        <a href="#" class="btn btn-primary rounded-circle video-play-btn" data-bs-toggle="modal" data-bs-target="#videoModal" data-video-url="{{ video.youtube_url }}">
+                                            <i class="fas fa-play"></i>
+                                        </a>
+                                    </div>
+                                    {% if video.duration %}
+                                    <div class="position-absolute bottom-0 end-0 m-2">
+                                        <span class="badge bg-dark">{{ video.duration }}</span>
+                                    </div>
+                                    {% endif %}
+                                    {% if video.featured %}
+                                    <div class="position-absolute top-0 start-0 m-2">
+                                        <span class="badge bg-warning">Featured</span>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ video.title }}</h5>
+                                    <p class="card-text text-muted">
+                                        {% if video.description %}
+                                            {{ video.description[:100] }}{% if video.description|length > 100 %}...{% endif %}
+                                        {% endif %}
+                                    </p>
+                                    {% if video.category %}
+                                    <span class="badge bg-primary">{{ video.category }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% else %}
+                <div class="text-center">
+                    <div class="mb-4">
+                        <i class="fa fa-video fa-5x text-muted"></i>
+                    </div>
+                    <h4 class="mb-3">No Videos Available</h4>
+                    <p class="text-muted">Check back soon for new videos!</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    <!-- Videos Content End -->
+
+    <!-- Video Modal -->
+    <div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="videoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="videoModalLabel">Video</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="ratio ratio-16x9">
+                        <iframe id="videoFrame" src="" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // Video modal functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const videoModal = document.getElementById('videoModal');
+        const videoFrame = document.getElementById('videoFrame');
+        
+        videoModal.addEventListener('show.bs.modal', function (event) {
+            const button = event.relatedTarget;
+            const videoUrl = button.getAttribute('data-video-url');
+            
+            // Convert YouTube URL to embed URL
+            let embedUrl = '';
+            if (videoUrl.includes('youtube.com/watch?v=')) {
+                const videoId = videoUrl.split('v=')[1].split('&')[0];
+                embedUrl = `https://www.youtube.com/embed/${videoId}`;
+            } else if (videoUrl.includes('youtu.be/')) {
+                const videoId = videoUrl.split('youtu.be/')[1].split('?')[0];
+                embedUrl = `https://www.youtube.com/embed/${videoId}`;
+            }
+            
+            videoFrame.src = embedUrl;
+        });
+        
+        // Clear iframe src when modal is hidden to stop video playback
+        videoModal.addEventListener('hidden.bs.modal', function () {
+            videoFrame.src = '';
+        });
+        
+        // Category filter functionality
+        const filterButtons = document.querySelectorAll('[data-filter]');
+        const videoItems = document.querySelectorAll('.video-item');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const filter = this.getAttribute('data-filter');
+                
+                // Update active button
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show/hide videos based on filter
+                videoItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+    });
+    </script>
+
+    <style>
+    .video-play-btn {
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        transition: all 0.3s ease;
+    }
+    
+    .video-play-btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    
+    .video-item {
+        transition: all 0.3s ease;
+    }
+    
+    .video-item:hover {
+        transform: translateY(-5px);
+    }
+    
+    .card-img-top {
+        transition: all 0.3s ease;
+    }
+    
+    .card:hover .card-img-top {
+        transform: scale(1.05);
+    }
+    </style>
+
+{% endblock %}

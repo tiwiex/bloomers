@@ -165,7 +165,131 @@
 
         {% include "templates/includes/appointment_section.html" %}
 
+        <!-- Recent Events Start -->
+        <div class="container-xxl py-5">
+            <div class="container">
+                <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+                    <h1 class="mb-3">Recent Events</h1>
+                    <p>Stay updated with our latest school events and activities!</p>
+                </div>
+                
+                {% set recent_events = frappe.get_all("Bloomers Events", filters={"published": 1}, fields=["name", "title", "description", "featured_image"], order_by="creation desc", limit=3) %}
+                
+                {% if recent_events %}
+                    <div class="row g-4">
+                        {% for event in recent_events %}
+                        <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="{{ loop.index * 0.1 }}s">
+                            <div class="card h-100 shadow-sm">
+                                {% if event.featured_image %}
+                                <img src="{{ event.featured_image }}" class="card-img-top" alt="{{ event.title }}" style="height: 200px; object-fit: cover;">
+                                {% else %}
+                                <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                                    <i class="fa fa-calendar fa-3x text-muted"></i>
+                                </div>
+                                {% endif %}
+                                
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ event.title }}</h5>
+                                    <p class="card-text">
+                                        {% if event.description %}
+                                            {{ event.description[:100] }}{% if event.description|length > 100 %}...{% endif %}
+                                        {% endif %}
+                                    </p>
+                                </div>
+                                
+                                <div class="card-footer bg-transparent">
+                                    <a href="/events" class="btn btn-primary">View All Events</a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <a href="/events" class="btn btn-outline-primary btn-lg">View All Events</a>
+                    </div>
+                {% else %}
+                    <div class="text-center">
+                        <div class="mb-4">
+                            <i class="fa fa-calendar fa-5x text-muted"></i>
+                        </div>
+                        <h4 class="mb-3">No Recent Events</h4>
+                        <p class="text-muted">Check back soon for upcoming events!</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        <!-- Recent Events End -->
 
+        <!-- Recent Videos Start -->
+        <div class="container-xxl py-5 bg-light">
+            <div class="container">
+                <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+                    <h1 class="mb-3">Recent Videos</h1>
+                    <p>Watch our latest videos showcasing school life and activities!</p>
+                </div>
+                
+                {% set recent_videos = frappe.get_all("Bloomers Videos", filters={"published": 1}, fields=["name", "title", "description", "youtube_url", "thumbnail_image", "category", "duration"], order_by="creation desc", limit=3) %}
+                
+                {% if recent_videos %}
+                    <div class="row g-4">
+                        {% for video in recent_videos %}
+                        <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="{{ loop.index * 0.1 }}s">
+                            <div class="card h-100 shadow-sm border-0">
+                                <div class="position-relative">
+                                    {% if video.thumbnail_image %}
+                                    <img src="{{ video.thumbnail_image }}" class="card-img-top" alt="{{ video.title }}" style="height: 200px; object-fit: cover;">
+                                    {% else %}
+                                    {% set video_id = video.youtube_url.split('v=')[1].split('&')[0] if 'v=' in video.youtube_url else '' %}
+                                    <img src="https://img.youtube.com/vi/{{ video_id }}/maxresdefault.jpg" class="card-img-top" alt="{{ video.title }}" style="height: 200px; object-fit: cover;">
+                                    {% endif %}
+                                    <div class="position-absolute top-50 start-50 translate-middle">
+                                        <a href="#" class="btn btn-primary rounded-circle video-play-btn" data-bs-toggle="modal" data-bs-target="#videoModal" data-video-url="{{ video.youtube_url }}">
+                                            <i class="fas fa-play"></i>
+                                        </a>
+                                    </div>
+                                    {% if video.duration %}
+                                    <div class="position-absolute bottom-0 end-0 m-2">
+                                        <span class="badge bg-dark">{{ video.duration }}</span>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ video.title }}</h5>
+                                    <p class="card-text text-muted">
+                                        {% if video.description %}
+                                            {{ video.description[:100] }}{% if video.description|length > 100 %}...{% endif %}
+                                        {% endif %}
+                                    </p>
+                                    {% if video.category %}
+                                    <span class="badge bg-primary">{{ video.category }}</span>
+                                    {% endif %}
+                                </div>
+                                
+                                <div class="card-footer bg-transparent">
+                                    <a href="/videos" class="btn btn-primary">View All Videos</a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <a href="/videos" class="btn btn-outline-primary btn-lg">View All Videos</a>
+                    </div>
+                {% else %}
+                    <div class="text-center">
+                        <div class="mb-4">
+                            <i class="fa fa-video fa-5x text-muted"></i>
+                        </div>
+                        <h4 class="mb-3">No Recent Videos</h4>
+                        <p class="text-muted">Check back soon for new videos!</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        <!-- Recent Videos End -->
 
         <!-- Testimonial Start -->
         <div class="container-xxl py-5">
@@ -218,5 +342,71 @@
         <!-- Back to Top -->
         <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
     </div>
+
+    <!-- Video Modal -->
+    <div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="videoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="videoModalLabel">Video</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="ratio ratio-16x9">
+                        <iframe id="videoFrame" src="" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // Video modal functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const videoModal = document.getElementById('videoModal');
+        const videoFrame = document.getElementById('videoFrame');
+        
+        if (videoModal && videoFrame) {
+            videoModal.addEventListener('show.bs.modal', function (event) {
+                const button = event.relatedTarget;
+                const videoUrl = button.getAttribute('data-video-url');
+                
+                // Convert YouTube URL to embed URL
+                let embedUrl = '';
+                if (videoUrl.includes('youtube.com/watch?v=')) {
+                    const videoId = videoUrl.split('v=')[1].split('&')[0];
+                    embedUrl = `https://www.youtube.com/embed/${videoId}`;
+                } else if (videoUrl.includes('youtu.be/')) {
+                    const videoId = videoUrl.split('youtu.be/')[1].split('?')[0];
+                    embedUrl = `https://www.youtube.com/embed/${videoId}`;
+                }
+                
+                videoFrame.src = embedUrl;
+            });
+            
+            // Clear iframe src when modal is hidden to stop video playback
+            videoModal.addEventListener('hidden.bs.modal', function () {
+                videoFrame.src = '';
+            });
+        }
+    });
+    </script>
+
+    <style>
+    .video-play-btn {
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        transition: all 0.3s ease;
+    }
+    
+    .video-play-btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    </style>
 
 {% endblock %}
