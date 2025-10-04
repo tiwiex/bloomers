@@ -104,12 +104,16 @@ def get_context(context):
             order_by="sequence_no asc",
         )
 
+        # Add event and related data to context
         context.event = event
         context.event.events_images = event_images
         context.title = event.title
         context.meta_description = (
             event.description[:160] if getattr(event, "description", None) else f"Details about {event.title}"
         )
+        # Ensure featured_image is available in the template
+        if hasattr(event, 'featured_image') and event.featured_image:
+            context.featured_image = event.featured_image
     except frappe.PageNotFoundError:
         raise
     except Exception as e:
