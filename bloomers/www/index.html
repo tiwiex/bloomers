@@ -165,131 +165,6 @@
 
         {% include "templates/includes/appointment_section.html" %}
 
-        <!-- Recent Events Start -->
-        <div class="container-xxl py-5">
-            <div class="container">
-                <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
-                    <h1 class="mb-3">Recent Events</h1>
-                    <p>Stay updated with our latest school events and activities!</p>
-                </div>
-                
-                {% set recent_events = frappe.get_all("Bloomers Events", filters={"published": 1}, fields=["name", "title", "description", "featured_image"], order_by="creation desc", limit=3) %}
-                
-                {% if recent_events %}
-                    <div class="row g-4">
-                        {% for event in recent_events %}
-                        <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="{{ loop.index * 0.1 }}s">
-                            <div class="card h-100 shadow-sm">
-                                {% if event.featured_image %}
-                                <img src="{{ event.featured_image }}" class="card-img-top" alt="{{ event.title }}" style="height: 200px; object-fit: cover;">
-                                {% else %}
-                                <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
-                                    <i class="fa fa-calendar fa-3x text-muted"></i>
-                                </div>
-                                {% endif %}
-                                
-                                <div class="card-body">
-                                    <h5 class="card-title">{{ event.title }}</h5>
-                                    <p class="card-text">
-                                        {% if event.description %}
-                                            {{ event.description[:100] }}{% if event.description|length > 100 %}...{% endif %}
-                                        {% endif %}
-                                    </p>
-                                </div>
-                                
-                                <div class="card-footer bg-transparent">
-                                    <a href="/events" class="btn btn-primary">View All Events</a>
-                                </div>
-                            </div>
-                        </div>
-                        {% endfor %}
-                    </div>
-                    
-                    <div class="text-center mt-4">
-                        <a href="/events" class="btn btn-outline-primary btn-lg">View All Events</a>
-                    </div>
-                {% else %}
-                    <div class="text-center">
-                        <div class="mb-4">
-                            <i class="fa fa-calendar fa-5x text-muted"></i>
-                        </div>
-                        <h4 class="mb-3">No Recent Events</h4>
-                        <p class="text-muted">Check back soon for upcoming events!</p>
-                    </div>
-                {% endif %}
-            </div>
-        </div>
-        <!-- Recent Events End -->
-
-        <!-- Recent Videos Start -->
-        <div class="container-xxl py-5 bg-light">
-            <div class="container">
-                <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
-                    <h1 class="mb-3">Recent Videos</h1>
-                    <p>Watch our latest videos showcasing school life and activities!</p>
-                </div>
-                
-                {% set recent_videos = frappe.get_all("Bloomers Videos", filters={"published": 1}, fields=["name", "title", "description", "youtube_url", "thumbnail_image", "category", "duration"], order_by="creation desc", limit=3) %}
-                
-                {% if recent_videos %}
-                    <div class="row g-4">
-                        {% for video in recent_videos %}
-                        <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="{{ loop.index * 0.1 }}s">
-                            <div class="card h-100 shadow-sm border-0">
-                                <div class="position-relative">
-                                    {% if video.thumbnail_image %}
-                                    <img src="{{ video.thumbnail_image }}" class="card-img-top" alt="{{ video.title }}" style="height: 200px; object-fit: cover;">
-                                    {% else %}
-                                    {% set video_id = video.youtube_url.split('v=')[1].split('&')[0] if 'v=' in video.youtube_url else '' %}
-                                    <img src="https://img.youtube.com/vi/{{ video_id }}/maxresdefault.jpg" class="card-img-top" alt="{{ video.title }}" style="height: 200px; object-fit: cover;">
-                                    {% endif %}
-                                    <div class="position-absolute top-50 start-50 translate-middle">
-                                        <a href="#" class="btn btn-primary rounded-circle video-play-btn" data-bs-toggle="modal" data-bs-target="#videoModal" data-video-url="{{ video.youtube_url }}">
-                                            <i class="fas fa-play"></i>
-                                        </a>
-                                    </div>
-                                    {% if video.duration %}
-                                    <div class="position-absolute bottom-0 end-0 m-2">
-                                        <span class="badge bg-dark">{{ video.duration }}</span>
-                                    </div>
-                                    {% endif %}
-                                </div>
-                                
-                                <div class="card-body">
-                                    <h5 class="card-title">{{ video.title }}</h5>
-                                    <p class="card-text text-muted">
-                                        {% if video.description %}
-                                            {{ video.description[:100] }}{% if video.description|length > 100 %}...{% endif %}
-                                        {% endif %}
-                                    </p>
-                                    {% if video.category %}
-                                    <span class="badge bg-primary">{{ video.category }}</span>
-                                    {% endif %}
-                                </div>
-                                
-                                <div class="card-footer bg-transparent">
-                                    <a href="/videos" class="btn btn-primary">View All Videos</a>
-                                </div>
-                            </div>
-                        </div>
-                        {% endfor %}
-                    </div>
-                    
-                    <div class="text-center mt-4">
-                        <a href="/videos" class="btn btn-outline-primary btn-lg">View All Videos</a>
-                    </div>
-                {% else %}
-                    <div class="text-center">
-                        <div class="mb-4">
-                            <i class="fa fa-video fa-5x text-muted"></i>
-                        </div>
-                        <h4 class="mb-3">No Recent Videos</h4>
-                        <p class="text-muted">Check back soon for new videos!</p>
-                    </div>
-                {% endif %}
-            </div>
-        </div>
-        <!-- Recent Videos End -->
 
         <!-- Testimonial Start -->
         <div class="container-xxl py-5">
@@ -339,60 +214,620 @@
 
 
        
+
+        <!-- Floating Action Buttons -->
+        <div class="floating-buttons">
+            <button class="floating-btn events-btn" id="eventsBtn" title="Recent Events">
+                <i class="fas fa-calendar-alt"></i>
+                <span class="btn-label">Events</span>
+            </button>
+            <button class="floating-btn videos-btn" id="videosBtn" title="Recent Videos">
+                <i class="fas fa-play-circle"></i>
+                <span class="btn-label">Videos</span>
+            </button>
+        </div>
+
         <!-- Back to Top -->
         <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
     </div>
 
-    <!-- Video Modal -->
-    <div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="videoModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="videoModalLabel">Video</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-0">
-                    <div class="ratio ratio-16x9">
-                        <iframe id="videoFrame" src="" frameborder="0" allowfullscreen></iframe>
+    <!-- Events Content Modal -->
+    <div id="eventsContentModal" class="custom-modal" style="display: none;">
+        <div class="custom-modal-content fullscreen">
+            <div class="custom-modal-header bg-primary text-white">
+                <h2 class="custom-modal-title">
+                    <i class="fas fa-calendar-alt me-3"></i>Recent Events
+                </h2>
+                <button type="button" class="custom-close-btn" onclick="closeEventsModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="custom-modal-body">
+                <div class="container-xxl">
+                    <div class="text-center mx-auto mb-5" style="max-width: 600px;">
+                        <p class="lead">Stay updated with our latest school events and activities!</p>
                     </div>
+                    
+                    <div id="eventsModalContent">
+                        <div class="text-center py-5">
+                            <div class="custom-spinner"></div>
+                            <p class="mt-3">Loading events...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="custom-modal-footer bg-light">
+                <button type="button" class="btn btn-secondary" onclick="closeEventsModal()">Close</button>
+                <a href="/events" class="btn btn-primary">View All Events</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Videos Content Modal -->
+    <div id="videosContentModal" class="custom-modal" style="display: none;">
+        <div class="custom-modal-content fullscreen">
+            <div class="custom-modal-header bg-primary text-white">
+                <h2 class="custom-modal-title">
+                    <i class="fas fa-play-circle me-3"></i>Recent Videos
+                </h2>
+                <button type="button" class="custom-close-btn" onclick="closeVideosModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="custom-modal-body bg-light">
+                <div class="container-xxl">
+                    <div class="text-center mx-auto mb-5" style="max-width: 600px;">
+                        <p class="lead">Watch our latest videos showcasing school life and activities!</p>
+                    </div>
+                    
+                    <div id="videosModalContent">
+                        <div class="text-center py-5">
+                            <div class="custom-spinner"></div>
+                            <p class="mt-3">Loading videos...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="custom-modal-footer bg-light">
+                <button type="button" class="btn btn-secondary" onclick="closeVideosModal()">Close</button>
+                <a href="/videos" class="btn btn-primary">View All Videos</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Player Modal -->
+    <div id="videoModal" class="custom-modal" style="display: none;">
+        <div class="custom-modal-content video-modal">
+            <div class="custom-modal-header">
+                <h5 class="custom-modal-title" id="videoModalLabel">Video</h5>
+                <button type="button" class="custom-close-btn" onclick="closeVideoModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="custom-modal-body p-0">
+                <div class="video-container">
+                    <iframe id="videoFrame" src="" frameborder="0" allowfullscreen></iframe>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- Modal Overlay -->
+    <div id="modalOverlay" class="modal-overlay" style="display: none;"></div>
+
     <script>
-    // Video modal functionality
-    document.addEventListener('DOMContentLoaded', function() {
-        const videoModal = document.getElementById('videoModal');
-        const videoFrame = document.getElementById('videoFrame');
+    // Standard JavaScript Modal Functions
+    function showModal(modalId) {
+        const modal = document.getElementById(modalId);
+        const overlay = document.getElementById('modalOverlay');
         
-        if (videoModal && videoFrame) {
-            videoModal.addEventListener('show.bs.modal', function (event) {
-                const button = event.relatedTarget;
-                const videoUrl = button.getAttribute('data-video-url');
-                
-                // Convert YouTube URL to embed URL
-                let embedUrl = '';
-                if (videoUrl.includes('youtube.com/watch?v=')) {
-                    const videoId = videoUrl.split('v=')[1].split('&')[0];
-                    embedUrl = `https://www.youtube.com/embed/${videoId}`;
-                } else if (videoUrl.includes('youtu.be/')) {
-                    const videoId = videoUrl.split('youtu.be/')[1].split('?')[0];
-                    embedUrl = `https://www.youtube.com/embed/${videoId}`;
-                }
-                
-                videoFrame.src = embedUrl;
-            });
+        if (modal && overlay) {
+            modal.style.display = 'block';
+            overlay.style.display = 'block';
+            document.body.style.overflow = 'hidden';
             
-            // Clear iframe src when modal is hidden to stop video playback
-            videoModal.addEventListener('hidden.bs.modal', function () {
-                videoFrame.src = '';
+            // Add animation
+            setTimeout(() => {
+                modal.style.opacity = '1';
+                overlay.style.opacity = '1';
+            }, 10);
+        }
+    }
+
+    function hideModal(modalId) {
+        const modal = document.getElementById(modalId);
+        const overlay = document.getElementById('modalOverlay');
+        
+        if (modal && overlay) {
+            modal.style.opacity = '0';
+            overlay.style.opacity = '0';
+            
+            setTimeout(() => {
+                modal.style.display = 'none';
+                overlay.style.display = 'none';
+                document.body.style.overflow = '';
+            }, 300);
+        }
+    }
+
+    function closeEventsModal() {
+        hideModal('eventsContentModal');
+    }
+
+    function closeVideosModal() {
+        hideModal('videosContentModal');
+    }
+
+    function closeVideoModal() {
+        hideModal('videoModal');
+        // Clear video iframe
+        const videoFrame = document.getElementById('videoFrame');
+        if (videoFrame) {
+            videoFrame.src = '';
+        }
+    }
+
+    function openEventsModal() {
+        showModal('eventsContentModal');
+        loadEventsContent();
+    }
+
+    function openVideosModal() {
+        showModal('videosContentModal');
+        loadVideosContent();
+    }
+
+    function openVideoModal(videoUrl, title) {
+        const videoFrame = document.getElementById('videoFrame');
+        const modalTitle = document.getElementById('videoModalLabel');
+        
+        if (modalTitle) modalTitle.textContent = title || 'Video';
+        
+        // Convert YouTube URL to embed URL
+        let embedUrl = '';
+        if (videoUrl.includes('youtube.com/watch?v=')) {
+            const videoId = videoUrl.split('v=')[1].split('&')[0];
+            embedUrl = `https://www.youtube.com/embed/${videoId}`;
+        } else if (videoUrl.includes('youtu.be/')) {
+            const videoId = videoUrl.split('youtu.be/')[1].split('?')[0];
+            embedUrl = `https://www.youtube.com/embed/${videoId}`;
+        }
+        
+        if (videoFrame) videoFrame.src = embedUrl;
+        showModal('videoModal');
+    }
+
+    function loadEventsContent() {
+        const eventsContent = document.getElementById('eventsModalContent');
+        
+        // Sample events data - replace with your actual data source
+        const events = [
+            {
+                name: 'event1',
+                title: 'Cultural Day Celebration',
+                description: 'Join us for our annual cultural day celebration featuring traditional dances, music, and food from around the world.',
+                featured_image: '/assets/bloomers/img/events-header.jpg'
+            },
+            {
+                name: 'event2',
+                title: 'Science Fair 2024',
+                description: 'Students showcase their innovative science projects and experiments in our annual science fair.',
+                featured_image: '/assets/bloomers/img/artroom.jpg'
+            },
+            {
+                name: 'event3',
+                title: 'Sports Day',
+                description: 'Fun-filled sports activities and competitions for all students to promote physical fitness and teamwork.',
+                featured_image: '/assets/bloomers/img/playground.jpg'
+            },
+            {
+                name: 'event4',
+                title: 'Art Exhibition',
+                description: 'Display of amazing artwork created by our talented students in various mediums.',
+                featured_image: '/assets/bloomers/img/statement.jpg'
+            },
+            {
+                name: 'event5',
+                title: 'Parent-Teacher Conference',
+                description: 'Meet with teachers to discuss your child\'s progress and academic development.',
+                featured_image: '/assets/bloomers/img/library.jpg'
+            },
+            {
+                name: 'event6',
+                title: 'Graduation Ceremony',
+                description: 'Celebrating our graduating students and their achievements throughout their time at Bloomers Land School.',
+                featured_image: '/assets/bloomers/img/building.jpg'
+            }
+        ];
+
+        if (eventsContent) {
+            if (events.length > 0) {
+                let eventsHtml = '<div class="row g-4">';
+                
+                events.forEach((event, index) => {
+                    eventsHtml += `
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100 shadow-sm event-card">
+                                ${event.featured_image ? 
+                                    `<img src="${event.featured_image}" class="card-img-top" alt="${event.title}" style="height: 250px; object-fit: cover;">` :
+                                    `<div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 250px;">
+                                        <i class="fa fa-calendar fa-4x text-muted"></i>
+                                    </div>`
+                                }
+                                
+                                <div class="card-body">
+                                    <h5 class="card-title">${event.title}</h5>
+                                    <p class="card-text">
+                                        ${event.description}
+                                    </p>
+                                </div>
+                                
+                                <div class="card-footer bg-transparent">
+                                    <button class="btn btn-primary w-100" onclick="alert('Event: ${event.title}')">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                eventsHtml += '</div>';
+                eventsContent.innerHTML = eventsHtml;
+            } else {
+                eventsContent.innerHTML = `
+                    <div class="text-center py-5">
+                        <div class="mb-4">
+                            <i class="fa fa-calendar fa-5x text-muted"></i>
+                        </div>
+                        <h4 class="mb-3">No Recent Events</h4>
+                        <p class="text-muted">Check back soon for upcoming events!</p>
+                    </div>
+                `;
+            }
+        }
+    }
+
+    function loadVideosContent() {
+        const videosContent = document.getElementById('videosModalContent');
+        
+        // Sample videos data - replace with your actual data source
+        const videos = [
+            {
+                name: 'video1',
+                title: 'School Tour 2024',
+                description: 'Take a virtual tour of our beautiful school facilities and see what makes Bloomers Land School special.',
+                youtube_url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+                category: 'School Tours',
+                duration: '5:30',
+                featured: true
+            },
+            {
+                name: 'video2',
+                title: 'Cultural Day Highlights',
+                description: 'Watch highlights from our amazing cultural day celebration featuring performances from students.',
+                youtube_url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+                category: 'Cultural Events',
+                duration: '8:15'
+            },
+            {
+                name: 'video3',
+                title: 'Science Fair Projects',
+                description: 'Students showcase their innovative science projects and explain their experiments.',
+                youtube_url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+                category: 'Educational',
+                duration: '12:45'
+            },
+            {
+                name: 'video4',
+                title: 'Art Class Activities',
+                description: 'See our students in action during art class, creating beautiful artwork and expressing their creativity.',
+                youtube_url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+                category: 'Arts & Crafts',
+                duration: '6:20'
+            },
+            {
+                name: 'video5',
+                title: 'Sports Day Fun',
+                description: 'Highlights from our exciting sports day with students participating in various athletic activities.',
+                youtube_url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+                category: 'Sports',
+                duration: '10:10'
+            },
+            {
+                name: 'video6',
+                title: 'Parent Testimonials',
+                description: 'Hear what parents have to say about their experience with Bloomers Land School.',
+                youtube_url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+                category: 'Parent Testimonials',
+                duration: '7:30'
+            }
+        ];
+
+        if (videosContent) {
+            if (videos.length > 0) {
+                let videosHtml = '<div class="row g-4">';
+                
+                videos.forEach((video, index) => {
+                    const videoId = video.youtube_url.split('v=')[1].split('&')[0];
+                    const thumbnailUrl = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+                    
+                    videosHtml += `
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100 shadow-sm border-0 video-card">
+                                <div class="position-relative">
+                                    <img src="${thumbnailUrl}" class="card-img-top" alt="${video.title}" style="height: 250px; object-fit: cover;">
+                                    <div class="position-absolute top-50 start-50 translate-middle">
+                                        <button class="btn btn-primary rounded-circle video-play-btn" onclick="openVideoModal('${video.youtube_url}', '${video.title}')">
+                                            <i class="fas fa-play"></i>
+                                        </button>
+                                    </div>
+                                    ${video.duration ? `<div class="position-absolute bottom-0 end-0 m-2"><span class="badge bg-dark">${video.duration}</span></div>` : ''}
+                                    ${video.featured ? `<div class="position-absolute top-0 start-0 m-2"><span class="badge bg-warning">Featured</span></div>` : ''}
+                                </div>
+                                
+                                <div class="card-body">
+                                    <h5 class="card-title">${video.title}</h5>
+                                    <p class="card-text text-muted">
+                                        ${video.description}
+                                    </p>
+                                    ${video.category ? `<span class="badge bg-primary">${video.category}</span>` : ''}
+                                </div>
+                                
+                                <div class="card-footer bg-transparent">
+                                    <button class="btn btn-primary w-100" onclick="alert('Video: ${video.title}')">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                videosHtml += '</div>';
+                videosContent.innerHTML = videosHtml;
+            } else {
+                videosContent.innerHTML = `
+                    <div class="text-center py-5">
+                        <div class="mb-4">
+                            <i class="fa fa-video fa-5x text-muted"></i>
+                        </div>
+                        <h4 class="mb-3">No Recent Videos</h4>
+                        <p class="text-muted">Check back soon for new videos!</p>
+                    </div>
+                `;
+            }
+        }
+    }
+
+    // Initialize when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        // Floating buttons functionality
+        const eventsBtn = document.getElementById('eventsBtn');
+        const videosBtn = document.getElementById('videosBtn');
+        
+        if (eventsBtn) {
+            eventsBtn.addEventListener('click', openEventsModal);
+        }
+        
+        if (videosBtn) {
+            videosBtn.addEventListener('click', openVideosModal);
+        }
+
+        // Close modals when clicking overlay
+        const overlay = document.getElementById('modalOverlay');
+        if (overlay) {
+            overlay.addEventListener('click', function() {
+                closeEventsModal();
+                closeVideosModal();
+                closeVideoModal();
             });
         }
+
+        // Close modals with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeEventsModal();
+                closeVideosModal();
+                closeVideoModal();
+            }
+        });
+
+        // Add pulse animation to floating buttons
+        setTimeout(() => {
+            if (eventsBtn) eventsBtn.style.animation = 'pulse 2s infinite';
+            if (videosBtn) videosBtn.style.animation = 'pulse 2s infinite 1s';
+        }, 2000);
     });
     </script>
 
     <style>
+    /* Floating Action Buttons */
+    .floating-buttons {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .floating-btn {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .events-btn {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .videos-btn {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+
+    .floating-btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+
+    .floating-btn .btn-label {
+        position: absolute;
+        right: 70px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0,0,0,0.8);
+        color: white;
+        padding: 8px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        white-space: nowrap;
+        opacity: 1;
+        pointer-events: none;
+        transition: all 0.3s ease;
+    }
+
+    /* Custom Modal Styles */
+    .custom-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1050;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .custom-modal-content {
+        background: white;
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .custom-modal-content.fullscreen {
+        width: 100%;
+        height: 100%;
+    }
+
+    .custom-modal-content.video-modal {
+        max-width: 800px;
+        max-height: 600px;
+        margin: 5% auto;
+        border-radius: 15px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    }
+
+    .custom-modal-header {
+        padding: 1.5rem 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .custom-modal-body {
+        flex: 1;
+        padding: 2rem;
+        overflow-y: auto;
+    }
+
+    .custom-modal-footer {
+        padding: 1rem 2rem;
+        border-top: 1px solid #e9ecef;
+        display: flex;
+        justify-content: flex-end;
+        gap: 1rem;
+    }
+
+    .custom-modal-title {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+
+    .custom-close-btn {
+        background: rgba(255,255,255,0.2);
+        border: none;
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 18px;
+    }
+
+    .custom-close-btn:hover {
+        background: rgba(255,255,255,0.3);
+        transform: rotate(90deg);
+    }
+
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        z-index: 1040;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .custom-spinner {
+        width: 40px;
+        height: 40px;
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #007bff;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto;
+    }
+
+    .video-container {
+        position: relative;
+        width: 100%;
+        height: 0;
+        padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    }
+
+    .video-container iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+    /* Card Hover Effects */
+    .event-card, .video-card {
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .event-card:hover, .video-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
+    }
+
+    /* Video Play Button */
     .video-play-btn {
         width: 60px;
         height: 60px;
@@ -401,11 +836,98 @@
         justify-content: center;
         font-size: 20px;
         transition: all 0.3s ease;
+        border: 3px solid rgba(255,255,255,0.8);
     }
     
     .video-play-btn:hover {
         transform: scale(1.1);
         box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        border-color: white;
+    }
+
+    /* Badge Styling */
+    .badge {
+        font-size: 0.75em;
+        padding: 0.5em 0.75em;
+    }
+
+    /* Animations */
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .floating-buttons {
+            right: 15px;
+            gap: 10px;
+        }
+
+        .floating-btn {
+            width: 50px;
+            height: 50px;
+            font-size: 16px;
+        }
+
+        .floating-btn .btn-label {
+            font-size: 10px;
+            right: 60px;
+        }
+
+        .video-play-btn {
+            width: 50px;
+            height: 50px;
+            font-size: 16px;
+        }
+        
+        .custom-modal-body {
+            padding: 1rem;
+        }
+
+        .custom-modal-header {
+            padding: 1rem;
+        }
+
+        .custom-modal-content.video-modal {
+            margin: 10% auto;
+            max-width: 90%;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .floating-buttons {
+            right: 10px;
+        }
+
+        .floating-btn {
+            width: 45px;
+            height: 45px;
+            font-size: 14px;
+        }
+
+        .floating-btn .btn-label {
+            display: none;
+        }
+        
+        .card-img-top {
+            height: 200px !important;
+        }
+
+        .custom-modal-body {
+            padding: 0.5rem;
+        }
+
+        .custom-modal-content.video-modal {
+            margin: 5% auto;
+            max-width: 95%;
+        }
     }
     </style>
 
