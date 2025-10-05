@@ -400,204 +400,249 @@
     function loadEventsContent() {
         const eventsContent = document.getElementById('eventsModalContent');
         
-        // Sample events data - replace with your actual data source
-        const events = [
-            {
-                name: 'event1',
-                title: 'Cultural Day Celebration',
-                description: 'Join us for our annual cultural day celebration featuring traditional dances, music, and food from around the world.',
-                featured_image: '/assets/bloomers/img/events-header.jpg'
-            },
-            {
-                name: 'event2',
-                title: 'Science Fair 2024',
-                description: 'Students showcase their innovative science projects and experiments in our annual science fair.',
-                featured_image: '/assets/bloomers/img/artroom.jpg'
-            },
-            {
-                name: 'event3',
-                title: 'Sports Day',
-                description: 'Fun-filled sports activities and competitions for all students to promote physical fitness and teamwork.',
-                featured_image: '/assets/bloomers/img/playground.jpg'
-            },
-            {
-                name: 'event4',
-                title: 'Art Exhibition',
-                description: 'Display of amazing artwork created by our talented students in various mediums.',
-                featured_image: '/assets/bloomers/img/statement.jpg'
-            },
-            {
-                name: 'event5',
-                title: 'Parent-Teacher Conference',
-                description: 'Meet with teachers to discuss your child\'s progress and academic development.',
-                featured_image: '/assets/bloomers/img/library.jpg'
-            },
-            {
-                name: 'event6',
-                title: 'Graduation Ceremony',
-                description: 'Celebrating our graduating students and their achievements throughout their time at Bloomers Land School.',
-                featured_image: '/assets/bloomers/img/building.jpg'
-            }
-        ];
-
         if (eventsContent) {
-            if (events.length > 0) {
-                let eventsHtml = '<div class="row g-4">';
-                
-                events.forEach((event, index) => {
-                    eventsHtml += `
-                        <div class="col-lg-4 col-md-6">
-                            <div class="card h-100 shadow-sm event-card">
-                                ${event.featured_image ? 
-                                    `<img src="${event.featured_image}" class="card-img-top" alt="${event.title}" style="height: 250px; object-fit: cover;">` :
-                                    `<div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 250px;">
-                                        <i class="fa fa-calendar fa-4x text-muted"></i>
-                                    </div>`
-                                }
-                                
-                                <div class="card-body">
-                                    <h5 class="card-title">${event.title}</h5>
-                                    <p class="card-text">
-                                        ${event.description}
-                                    </p>
+            // Show loading state
+            eventsContent.innerHTML = `
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-3">Loading events...</p>
+                </div>
+            `;
+        }
+        
+        // Fetch real events from Frappe API
+        fetch('/api/method/bloomers.api.get_content.get_recent_events')
+            .then(response => {
+                console.log('Events API Response Status:', response.status);
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('Events API Data:', data);
+                if (eventsContent && data && data.message) {
+                    const events = data.message;
+                    if (events.length > 0) {
+                        let eventsHtml = '<div class="row g-4">';
+                        
+                        events.forEach((event, index) => {
+                            eventsHtml += `
+                                <div class="col-lg-4 col-md-6">
+                                    <div class="card h-100 shadow-sm event-card">
+                                        ${event.featured_image ? 
+                                            `<img src="${event.featured_image}" class="card-img-top" alt="${event.title}" style="height: 250px; object-fit: cover;">` :
+                                            `<div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 250px;">
+                                                <i class="fa fa-calendar fa-4x text-muted"></i>
+                                            </div>`
+                                        }
+                                        
+                                        <div class="card-body">
+                                            <h5 class="card-title">${event.title}</h5>
+                                            <p class="card-text">
+                                                ${event.description || 'No description available.'}
+                                            </p>
+                                        </div>
+                                        
+                                        <div class="card-footer bg-transparent">
+                                            <button class="btn btn-primary w-100" onclick="openEventDetails('${event.name}')">View Details</button>
+                                        </div>
+                                    </div>
                                 </div>
-                                
-                                <div class="card-footer bg-transparent">
-                                    <button class="btn btn-primary w-100" onclick="alert('Event: ${event.title}')">View Details</button>
+                            `;
+                        });
+                        
+                        eventsHtml += '</div>';
+                        eventsContent.innerHTML = eventsHtml;
+                    } else {
+                        eventsContent.innerHTML = `
+                            <div class="text-center py-5">
+                                <div class="mb-4">
+                                    <i class="fa fa-calendar fa-5x text-muted"></i>
                                 </div>
+                                <h4 class="mb-3">No Recent Events</h4>
+                                <p class="text-muted">Check back soon for upcoming events!</p>
                             </div>
+                        `;
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error loading events:', error);
+                if (eventsContent) {
+                    eventsContent.innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="fa fa-exclamation-triangle me-2"></i>
+                            Error loading events. Please try again later.
                         </div>
                     `;
-                });
-                
-                eventsHtml += '</div>';
-                eventsContent.innerHTML = eventsHtml;
-            } else {
-                eventsContent.innerHTML = `
-                    <div class="text-center py-5">
-                        <div class="mb-4">
-                            <i class="fa fa-calendar fa-5x text-muted"></i>
-                        </div>
-                        <h4 class="mb-3">No Recent Events</h4>
-                        <p class="text-muted">Check back soon for upcoming events!</p>
-                    </div>
-                `;
-            }
-        }
+                }
+            });
     }
 
     function loadVideosContent() {
         const videosContent = document.getElementById('videosModalContent');
         
-        // Sample videos data - replace with your actual data source
-        const videos = [
-            {
-                name: 'video1',
-                title: 'School Tour 2024',
-                description: 'Take a virtual tour of our beautiful school facilities and see what makes Bloomers Land School special.',
-                youtube_url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-                category: 'School Tours',
-                duration: '5:30',
-                featured: true
-            },
-            {
-                name: 'video2',
-                title: 'Cultural Day Highlights',
-                description: 'Watch highlights from our amazing cultural day celebration featuring performances from students.',
-                youtube_url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-                category: 'Cultural Events',
-                duration: '8:15'
-            },
-            {
-                name: 'video3',
-                title: 'Science Fair Projects',
-                description: 'Students showcase their innovative science projects and explain their experiments.',
-                youtube_url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-                category: 'Educational',
-                duration: '12:45'
-            },
-            {
-                name: 'video4',
-                title: 'Art Class Activities',
-                description: 'See our students in action during art class, creating beautiful artwork and expressing their creativity.',
-                youtube_url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-                category: 'Arts & Crafts',
-                duration: '6:20'
-            },
-            {
-                name: 'video5',
-                title: 'Sports Day Fun',
-                description: 'Highlights from our exciting sports day with students participating in various athletic activities.',
-                youtube_url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-                category: 'Sports',
-                duration: '10:10'
-            },
-            {
-                name: 'video6',
-                title: 'Parent Testimonials',
-                description: 'Hear what parents have to say about their experience with Bloomers Land School.',
-                youtube_url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-                category: 'Parent Testimonials',
-                duration: '7:30'
-            }
-        ];
-
         if (videosContent) {
-            if (videos.length > 0) {
-                let videosHtml = '<div class="row g-4">';
-                
-                videos.forEach((video, index) => {
-                    const videoId = video.youtube_url.split('v=')[1].split('&')[0];
-                    const thumbnailUrl = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
-                    
-                    videosHtml += `
-                        <div class="col-lg-4 col-md-6">
-                            <div class="card h-100 shadow-sm border-0 video-card">
-                                <div class="position-relative">
-                                    <img src="${thumbnailUrl}" class="card-img-top" alt="${video.title}" style="height: 250px; object-fit: cover;">
-                                    <div class="position-absolute top-50 start-50 translate-middle">
-                                        <button class="btn btn-primary rounded-circle video-play-btn" onclick="openVideoModal('${video.youtube_url}', '${video.title}')">
-                                            <i class="fas fa-play"></i>
-                                        </button>
+            // Show loading state
+            videosContent.innerHTML = `
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-3">Loading videos...</p>
+                </div>
+            `;
+        }
+        
+        // Fetch real videos from Frappe API
+        fetch('/api/method/bloomers.api.get_content.get_recent_videos')
+            .then(response => {
+                console.log('Videos API Response Status:', response.status);
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('Videos API Data:', data);
+                if (videosContent && data && data.message) {
+                    const videos = data.message;
+                    if (videos.length > 0) {
+                        let videosHtml = '<div class="row g-4">';
+                        
+                        videos.forEach((video, index) => {
+                            // Extract video ID from YouTube URL for thumbnail
+                            let videoId = '';
+                            let thumbnailUrl = video.thumbnail_image;
+                            
+                            if (video.youtube_url.includes('youtube.com/watch?v=')) {
+                                videoId = video.youtube_url.split('v=')[1].split('&')[0];
+                            } else if (video.youtube_url.includes('youtu.be/')) {
+                                videoId = video.youtube_url.split('youtu.be/')[1].split('?')[0];
+                            }
+                            
+                            // Use custom thumbnail or YouTube thumbnail
+                            if (!thumbnailUrl && videoId) {
+                                thumbnailUrl = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+                            }
+                            
+                            videosHtml += `
+                                <div class="col-lg-4 col-md-6">
+                                    <div class="card h-100 shadow-sm border-0 video-card">
+                                        <div class="position-relative">
+                                            ${thumbnailUrl ? 
+                                                `<img src="${thumbnailUrl}" class="card-img-top" alt="${video.title}" style="height: 250px; object-fit: cover;">` :
+                                                `<div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 250px;">
+                                                    <i class="fa fa-video fa-4x text-muted"></i>
+                                                </div>`
+                                            }
+                                            <div class="position-absolute top-50 start-50 translate-middle">
+                                                <button class="btn btn-primary rounded-circle video-play-btn" onclick="openVideoModal('${video.youtube_url}', '${video.title}')">
+                                                    <i class="fas fa-play"></i>
+                                                </button>
+                                            </div>
+                                            ${video.duration ? `<div class="position-absolute bottom-0 end-0 m-2"><span class="badge bg-dark">${video.duration}</span></div>` : ''}
+                                            ${video.featured ? `<div class="position-absolute top-0 start-0 m-2"><span class="badge bg-warning">Featured</span></div>` : ''}
+                                        </div>
+                                        
+                                        <div class="card-body">
+                                            <h5 class="card-title">${video.title}</h5>
+                                            <p class="card-text text-muted">
+                                                ${video.description || 'No description available.'}
+                                            </p>
+                                            ${video.category ? `<span class="badge bg-primary">${video.category}</span>` : ''}
+                                        </div>
+                                        
+                                        <div class="card-footer bg-transparent">
+                                            <button class="btn btn-primary w-100" onclick="openVideoDetails('${video.name}')">View Details</button>
+                                        </div>
                                     </div>
-                                    ${video.duration ? `<div class="position-absolute bottom-0 end-0 m-2"><span class="badge bg-dark">${video.duration}</span></div>` : ''}
-                                    ${video.featured ? `<div class="position-absolute top-0 start-0 m-2"><span class="badge bg-warning">Featured</span></div>` : ''}
                                 </div>
-                                
-                                <div class="card-body">
-                                    <h5 class="card-title">${video.title}</h5>
-                                    <p class="card-text text-muted">
-                                        ${video.description}
-                                    </p>
-                                    ${video.category ? `<span class="badge bg-primary">${video.category}</span>` : ''}
+                            `;
+                        });
+                        
+                        videosHtml += '</div>';
+                        videosContent.innerHTML = videosHtml;
+                    } else {
+                        videosContent.innerHTML = `
+                            <div class="text-center py-5">
+                                <div class="mb-4">
+                                    <i class="fa fa-video fa-5x text-muted"></i>
                                 </div>
-                                
-                                <div class="card-footer bg-transparent">
-                                    <button class="btn btn-primary w-100" onclick="alert('Video: ${video.title}')">View Details</button>
-                                </div>
+                                <h4 class="mb-3">No Recent Videos</h4>
+                                <p class="text-muted">Check back soon for new videos!</p>
                             </div>
+                        `;
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error loading videos:', error);
+                if (videosContent) {
+                    videosContent.innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="fa fa-exclamation-triangle me-2"></i>
+                            Error loading videos. Please try again later.
                         </div>
                     `;
-                });
-                
-                videosHtml += '</div>';
-                videosContent.innerHTML = videosHtml;
-            } else {
-                videosContent.innerHTML = `
-                    <div class="text-center py-5">
-                        <div class="mb-4">
-                            <i class="fa fa-video fa-5x text-muted"></i>
-                        </div>
-                        <h4 class="mb-3">No Recent Videos</h4>
-                        <p class="text-muted">Check back soon for new videos!</p>
-                    </div>
-                `;
-            }
-        }
+                }
+            });
+    }
+
+
+    function openEventDetails(eventId) {
+        // Close the events modal first
+        closeEventsModal();
+        
+        // For now, show an alert - you can implement a detailed modal later
+        alert(`Event Details for: ${eventId}`);
+        
+        // You can implement a detailed event modal here later
+        // fetch(`/api/method/bloomers_land_school.api.event_details.get_event_details?event_id=${eventId}`)
+        //     .then(response => response.json())
+        //     .then(data => {
+        //         // Show detailed event modal
+        //     });
+    }
+
+    function openVideoDetails(videoId) {
+        // Close the videos modal first
+        closeVideosModal();
+        
+        // For now, show an alert - you can implement a detailed modal later
+        alert(`Video Details for: ${videoId}`);
+        
+        // You can implement a detailed video modal here later
+        // fetch(`/api/method/bloomers_land_school.api.video_details.get_video_details?video_id=${videoId}`)
+        //     .then(response => response.json())
+        //     .then(data => {
+        //         // Show detailed video modal
+        //     });
     }
 
     // Initialize when page loads
+    // Test API connection
+    function testAPI() {
+        fetch('/api/method/bloomers.api.get_content.test_api')
+            .then(response => {
+                console.log('Test API Response Status:', response.status);
+                return response.json();
+            })
+            .then(data => {
+                console.log('Test API Data:', data);
+            })
+            .catch(error => {
+                console.error('Test API Error:', error);
+            });
+    }
+
     document.addEventListener('DOMContentLoaded', function() {
+        // Test API connection on page load
+        testAPI();
+        
         // Floating buttons functionality
         const eventsBtn = document.getElementById('eventsBtn');
         const videosBtn = document.getElementById('videosBtn');
