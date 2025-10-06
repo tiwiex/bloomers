@@ -1,0 +1,61 @@
+{
+ "charts": [],
+ "content": "[{\"id\":\"tavdSveLd8\",\"type\":\"header\",\"data\":{\"text\":\"<span style=\\\"font-size: 18px; letter-spacing: 0.18px;\\\"><b>THE BLOOMERSLAND SCHOOL</b></span>\",\"col\":12}},{\"id\":\"eBVSfNG7iP\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bloomers Events\",\"col\":3}},{\"id\":\"PoMyVxu33U\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bloomers Videos\",\"col\":3}},{\"id\":\"3Vlj_nd4tR\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bloomers Slider\",\"col\":3}},{\"id\":\"hIW5O0u0Wc\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bloomers Settings\",\"col\":3}}]",
+ "creation": "2025-10-06 21:07:39.428431",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "color-monthly-rank",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "Bloomers",
+ "links": [],
+ "modified": "2025-10-06 21:28:31.333020",
+ "modified_by": "Administrator",
+ "module": "Bloomers Land School",
+ "name": "Bloomers",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 3.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Bloomers Settings",
+   "link_to": "Bloomers Settings",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Bloomers Videos",
+   "link_to": "Bloomers Videos",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Bloomers Slider",
+   "link_to": "Bloomers Slider",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Bloomers Events",
+   "link_to": "Bloomers Events",
+   "stats_filter": "[]",
+   "type": "DocType"
+  }
+ ],
+ "title": "Bloomers"
+}

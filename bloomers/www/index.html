@@ -696,50 +696,55 @@
     }
 
     .floating-btn {
-        width: 60px;
-        height: 60px;
-        border-radius: 50%;
+        width: 120px;
+        height: 50px;
+        border-radius: 25px;
         border: none;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 20px;
+        font-size: 16px;
+        font-weight: 600;
         color: white;
         cursor: pointer;
         transition: all 0.3s ease;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         position: relative;
         overflow: hidden;
+        text-transform: uppercase;
+        letter-spacing: 1px;
     }
 
     .events-btn {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(135deg, #28a745, #1e7e34);
+        box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
     }
 
     .videos-btn {
-        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        background: linear-gradient(135deg, #dc3545, #c82333);
+        box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
     }
 
     .floating-btn:hover {
-        transform: scale(1.1);
-        box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+        transform: scale(1.05) translateX(-5px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.3);
     }
 
-    .floating-btn .btn-label {
-        position: absolute;
-        right: 70px;
-        top: 50%;
-        transform: translateY(-50%);
-        background: rgba(0,0,0,0.8);
-        color: white;
-        padding: 8px 12px;
-        border-radius: 20px;
-        font-size: 12px;
-        white-space: nowrap;
-        opacity: 1;
-        pointer-events: none;
-        transition: all 0.3s ease;
+    .events-btn:hover {
+        background: linear-gradient(135deg, #1e7e34, #155724);
+        box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
     }
+
+    .videos-btn:hover {
+        background: linear-gradient(135deg, #c82333, #bd2130);
+        box-shadow: 0 6px 20px rgba(220, 53, 69, 0.4);
+    }
+
+    .floating-btn i {
+        margin-right: 8px;
+        font-size: 18px;
+    }
+
 
     /* Custom Modal Styles */
     .custom-modal {
@@ -751,36 +756,72 @@
         z-index: 1050;
         opacity: 0;
         transition: opacity 0.3s ease;
+        background: rgba(0, 0, 0, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 
     .custom-modal-content {
         background: white;
-        margin: 0;
-        width: 100%;
-        height: 100%;
+        width: 90%;
+        max-width: 1000px;
+        max-height: 80%;
         display: flex;
         flex-direction: column;
+        border-radius: 15px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        border: 3px solid #007bff;
+        transform: scale(0.9);
+        transition: transform 0.3s ease;
     }
 
-    .custom-modal-content.fullscreen {
-        width: 100%;
-        height: 100%;
+    .custom-modal.show .custom-modal-content {
+        transform: scale(1);
     }
 
     .custom-modal-content.video-modal {
         max-width: 800px;
         max-height: 600px;
-        margin: 5% auto;
-        border-radius: 15px;
-        box-shadow: 0 20px 60px rgba(0,0,0,0.2);
     }
 
     .custom-modal-header {
         padding: 1.5rem 2rem;
-        border-bottom: 1px solid rgba(255,255,255,0.1);
+        border-bottom: 1px solid #dee2e6;
         display: flex;
         justify-content: space-between;
         align-items: center;
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        border-radius: 15px 15px 0 0;
+    }
+
+    .custom-modal-close {
+        background: #dc3545;
+        border: none;
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        font-size: 20px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 10px rgba(220, 53, 69, 0.3);
+    }
+
+    .custom-modal-close:hover {
+        background: #c82333;
+        transform: scale(1.1);
+        box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4);
+    }
+
+    .custom-modal-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #333;
+        margin: 0;
     }
 
     .custom-modal-body {
@@ -916,14 +957,14 @@
         }
 
         .floating-btn {
-            width: 50px;
-            height: 50px;
-            font-size: 16px;
+            width: 100px;
+            height: 45px;
+            font-size: 14px;
         }
 
-        .floating-btn .btn-label {
-            font-size: 10px;
-            right: 60px;
+        .floating-btn i {
+            margin-right: 6px;
+            font-size: 16px;
         }
 
         .video-play-btn {
@@ -952,13 +993,14 @@
         }
 
         .floating-btn {
-            width: 45px;
-            height: 45px;
-            font-size: 14px;
+            width: 90px;
+            height: 40px;
+            font-size: 12px;
         }
 
-        .floating-btn .btn-label {
-            display: none;
+        .floating-btn i {
+            margin-right: 4px;
+            font-size: 14px;
         }
         
         .card-img-top {
