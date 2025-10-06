@@ -12,7 +12,10 @@
   "story_settings_section",
   "default_story_length",
   "quiz_settings_section",
-  "default_quiz_questions"
+  "default_quiz_questions",
+  "email_settings_section",
+  "contact_from_email",
+  "contact_cc_emails"
  ],
  "fields": [
   {
@@ -64,6 +67,24 @@
    "label": "Default Quiz Questions",
    "default": 5,
    "description": "The default number of questions for generated quizzes"
+  },
+  {
+   "fieldname": "email_settings_section",
+   "fieldtype": "Section Break",
+   "label": "Email Settings"
+  },
+  {
+   "fieldname": "contact_from_email",
+   "fieldtype": "Data",
+   "label": "Contact Form From Email",
+   "default": "info@bloomersland.com.ng",
+   "description": "Email address to use as 'From' when sending contact form submissions"
+  },
+  {
+   "fieldname": "contact_cc_emails",
+   "fieldtype": "Small Text",
+   "label": "Contact Form CC Emails",
+   "description": "Comma-separated list of email addresses to receive copies of contact form submissions (e.g., admin@bloomersland.com.ng, director@bloomersland.com.ng)"
   }
  ],
  "index_web_pages_for_search": 1,

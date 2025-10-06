@@ -1,5 +1,9 @@
 {% extends "templates/bloomers_base.html" %}
 
+{% block head %}
+    <meta name="csrf-token" content="{{ frappe.session.csrf_token }}">
+{% endblock %}
+
 {% block content %}
         <!-- Page Header End -->
         <div class="container-xxl py-5 page-header position-relative mb-5">
@@ -72,8 +76,8 @@
                     <div class="row g-0">
                         <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
                             <div class="h-100 d-flex flex-column justify-content-center p-5">
-                                <p class="mb-4">The contact form is currently inactive. Get a functional and working contact form with Ajax & PHP in a few minutes. Just copy and paste the files, add a little code and you're done. <a href="https://htmlcodex.com/contact-form">Download Now</a>.</p>
-                                <form>
+                                <p class="mb-4">Have a question or want to learn more about our programs? Fill out the form below and we'll get back to you as soon as possible.</p>
+                                <form id="contact-form">
                                     <div class="row g-3">
                                         <div class="col-sm-6">
                                             <div class="form-floating">
@@ -116,4 +120,7 @@
             </div>
         </div>
         <!-- Contact End -->
+        
+        <!-- Contact Form Script -->
+        <script src="/assets/bloomers/js/contact_form.js"></script>
 {% endblock %}
