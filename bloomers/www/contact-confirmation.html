@@ -1,0 +1,155 @@
+{% extends "templates/bloomers_base.html" %}
+
+{% block content %}
+        <!-- Page Header Start -->
+        <div class="container-xxl py-5 page-header position-relative mb-5">
+            <div class="container py-5">
+                <h1 class="display-2 text-white animated slideInDown mb-4">Message Sent!</h1>
+                <nav aria-label="breadcrumb animated slideInDown">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/contact">Contact Us</a></li>
+                        <li class="breadcrumb-item text-white active" aria-current="page">Confirmation</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+        <!-- Page Header End -->
+
+        <!-- Confirmation Content Start -->
+        <div class="container-xxl py-5">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <!-- Fun Confirmation Card -->
+                        <div class="card border-0 shadow-lg rounded-4 mb-5">
+                            <div class="card-body p-5 text-center">
+                                <div class="mb-4">
+                                    <div class="display-1 mb-3" id="success-emoji">🎉</div>
+                                    <h1 class="display-4 text-primary mb-3" id="success-title">Message Received!</h1>
+                                    <p class="lead text-muted mb-4" id="success-message">
+                                        Thanks for reaching out! We promise to reply faster than a toddler can say 'Why?'
+                                    </p>
+                                </div>
+
+                                <div class="bg-light rounded-3 p-4 mb-4">
+                                    <h4 class="text-primary mb-3">✅ What Happens Next?</h4>
+                                    <div class="row text-start">
+                                        <div class="col-md-6 mb-3">
+                                            <div class="d-flex align-items-start">
+                                                <span class="badge bg-primary rounded-circle me-3 mt-1" style="width: 30px; height: 30px; padding-top: 6px;">1</span>
+                                                <div>
+                                                    <strong>Check Your Email</strong>
+                                                    <p class="mb-0 small text-muted">We've sent a confirmation to your inbox (check spam too, just in case it got playful! 📧)</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <div class="d-flex align-items-start">
+                                                <span class="badge bg-primary rounded-circle me-3 mt-1" style="width: 30px; height: 30px; padding-top: 6px;">2</span>
+                                                <div>
+                                                    <strong>We Review Your Message</strong>
+                                                    <p class="mb-0 small text-muted">Our team is on it faster than kids at snack time! 🍪</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <div class="d-flex align-items-start">
+                                                <span class="badge bg-primary rounded-circle me-3 mt-1" style="width: 30px; height: 30px; padding-top: 6px;">3</span>
+                                                <div>
+                                                    <strong>Get Our Response</strong>
+                                                    <p class="mb-0 small text-muted">Expect a reply within 1-2 business days ⏰</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <div class="d-flex align-items-start">
+                                                <span class="badge bg-primary rounded-circle me-3 mt-1" style="width: 30px; height: 30px; padding-top: 6px;">4</span>
+                                                <div>
+                                                    <strong>Start the Journey!</strong>
+                                                    <p class="mb-0 small text-muted">Join our amazing learning community! 🚀</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="alert alert-info border-0 rounded-3" role="alert">
+                                    <i class="fa fa-lightbulb fa-2x mb-2"></i>
+                                    <p class="mb-0">
+                                        <strong>Need immediate assistance?</strong><br>
+                                        Feel free to call us at <a href="tel:+2348186228261" class="alert-link">+234 818 622 8261</a> 
+                                        or <a href="tel:+2348186228262" class="alert-link">+234 818 622 8262</a>
+                                    </p>
+                                </div>
+
+                                <div class="d-grid gap-2 d-md-flex justify-content-md-center mt-4">
+                                    <a href="/" class="btn btn-primary btn-lg px-4 me-md-2">
+                                        <i class="fa fa-home me-2"></i>Back to Home
+                                    </a>
+                                    <a href="/about" class="btn btn-outline-primary btn-lg px-4">
+                                        <i class="fa fa-info-circle me-2"></i>Learn More About Us
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fun Quote Section -->
+                        <div class="card border-0 bg-primary text-white rounded-4 shadow">
+                            <div class="card-body p-4 text-center">
+                                <div class="mb-3" style="font-size: 3rem;">✨</div>
+                                <blockquote class="blockquote mb-0">
+                                    <p class="mb-3">"Education is not the filling of a pail, but the lighting of a fire."</p>
+                                    <footer class="blockquote-footer text-white-50">
+                                        And we've got plenty of sparklers at Bloomersland! 🎆
+                                    </footer>
+                                </blockquote>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Confirmation Content End -->
+
+        <!-- Random Message Script -->
+        <script>
+            (function() {
+                var messages = [
+                    {
+                        emoji: "🎉",
+                        title: "Message Received!",
+                        text: "Thanks for reaching out! We promise to reply faster than a toddler can say 'Why?'"
+                    },
+                    {
+                        emoji: "✨",
+                        title: "You've Got Mail!",
+                        text: "Well, actually WE'VE got mail! Our team will get back to you quicker than snack time!"
+                    },
+                    {
+                        emoji: "📬",
+                        title: "Message Delivered!",
+                        text: "Your message just landed in our inbox! We'll respond before you can finish reading a bedtime story."
+                    },
+                    {
+                        emoji: "🎈",
+                        title: "Success!",
+                        text: "Message sent successfully! Expect a reply soon - we work faster than kids at a birthday party!"
+                    },
+                    {
+                        emoji: "🚀",
+                        title: "Mission Accomplished!",
+                        text: "Your message is on its way to our team. We'll reply faster than you can say 'ABC'!"
+                    }
+                ];
+
+                var randomMsg = messages[Math.floor(Math.random() * messages.length)];
+                
+                document.getElementById('success-emoji').textContent = randomMsg.emoji;
+                document.getElementById('success-title').textContent = randomMsg.title;
+                document.getElementById('success-message').textContent = randomMsg.text;
+            })();
+        </script>
+{% endblock %}
+
+
