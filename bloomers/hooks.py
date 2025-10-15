@@ -35,9 +35,10 @@ app_license = "mit"
 # Website Route Rules
 # -------------------
 website_route_rules = [
-    {"from_route": "/event_details", "to_route": "event_detail"},
-    {"from_route": "/event_details/<name>", "to_route": "event_detail"},
+    {"from_route": "/event_detail", "to_route": "event_detail"},
+    {"from_route": "/event_detail/<name>", "to_route": "event_detail"},
     # Aliases to avoid breaking old links
+    {"from_route": "/event_details/<name>", "to_route": "event_detail"},
     {"from_route": "/events/<name>", "to_route": "event_detail"},
     {"from_route": "/event/<name>", "to_route": "event_detail"},
     {"from_route": "/bloomers-events/<name>", "to_route": "event_detail"},
