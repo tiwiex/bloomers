@@ -95,26 +95,7 @@
                     </div>
                     <div class="col-lg-4 col-md-6">
                         <h3 class="text-white mb-4">Photo Gallery</h3>
-                        <div class="row g-2 pt-2">
-                            <div class="col-4">
-                                <img class="img-fluid rounded bg-light p-1 footer-gallery-img" src="/assets/bloomers/img/sickbay.jpg" alt="Sickbay" style="cursor: pointer;" onclick="openImageModal('/assets/bloomers/img/sickbay.jpg', 'School Sickbay')">
-                            </div>
-                            <div class="col-4">
-                                <img class="img-fluid rounded bg-light p-1 footer-gallery-img" src="/assets/bloomers/img/foosball.jpg" alt="Foosball" style="cursor: pointer;" onclick="openImageModal('/assets/bloomers/img/foosball.jpg', 'Foosball Game')">
-                            </div>
-                            <div class="col-4">
-                                <img class="img-fluid rounded bg-light p-1 footer-gallery-img" src="/assets/bloomers/img/sensoryroom.jpg" alt="Sensory Room" style="cursor: pointer;" onclick="openImageModal('/assets/bloomers/img/sensoryroom.jpg', 'Sensory Room')">
-                            </div>
-                            <div class="col-4">
-                                <img class="img-fluid rounded bg-light p-1 footer-gallery-img" src="/assets/bloomers/img/building.jpg" alt="School Building" style="cursor: pointer;" onclick="openImageModal('/assets/bloomers/img/building.jpg', 'School Building')">
-                            </div>
-                            <div class="col-4">
-                                <img class="img-fluid rounded bg-light p-1 footer-gallery-img" src="/assets/bloomers/img/playground.jpg" alt="Playground" style="cursor: pointer;" onclick="openImageModal('/assets/bloomers/img/playground.jpg', 'School Playground')">
-                            </div>
-                            <div class="col-4">
-                                <img class="img-fluid rounded bg-light p-1 footer-gallery-img" src="/assets/bloomers/img/ict.jpg" alt="ICT Lab" style="cursor: pointer;" onclick="openImageModal('/assets/bloomers/img/ict.jpg', 'ICT Laboratory')">
-                            </div>
-                        </div>
+                        {% include "templates/includes/photo_gallery.html" %}
                     </div>
                 </div>
             </div>

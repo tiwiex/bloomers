@@ -1,0 +1,21 @@
+{% set gallery_images = frappe.get_all('Bloomers Photo Gallery', 
+    fields=['image', 'title', 'category'], 
+    filters={'published': 1}, 
+    order_by='creation desc',
+    limit=6) %}
+
+<div class="row g-2 pt-2">
+    {% for img in gallery_images %}
+    <div class="col-4">
+        <img class="img-fluid rounded bg-light p-1 footer-gallery-img" 
+             src="{{ img.image }}" 
+             alt="{{ img.title or 'Gallery Image' }}" 
+             style="cursor: pointer;" 
+             onclick="openImageModal('{{ img.image }}', '{{ img.title or 'Gallery Image' }}')">
+    </div>
+    {% endfor %}
+</div>
+
+{% if not gallery_images %}
+<div class="text-muted">No gallery images found.</div>
+{% endif %}

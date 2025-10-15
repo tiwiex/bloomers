@@ -8,15 +8,14 @@
  "engine": "InnoDB",
  "field_order": [
   "image",
-  "caption",
-  "sequence_no"
+  "caption"
  ],
  "fields": [
   {
    "fieldname": "image",
    "fieldtype": "Attach Image",
    "in_list_view": 1,
-   "label": "Event Image",
+   "label": "Image",
    "reqd": 1
   },
   {
@@ -24,39 +23,17 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Image Caption"
-  },
-  {
-   "default": "1",
-   "fieldname": "sequence_no",
-   "fieldtype": "Int",
-   "in_list_view": 1,
-   "label": "Sequence No"
   }
  ],
  "istable": 1,
  "links": [],
- "modified": "2025-09-01 13:39:10.489393",
+ "modified": "2024-01-01 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Bloomers Land School",
  "name": "Bloomers Event Images",
- "naming_rule": "Expression",
  "owner": "Administrator",
- "script": "bloomers_land_school.doctype.bloomers_event_images.bloomers_event_images",
- "permissions": [
-  {
-   "create": 1,
-   "delete": 1,
-   "email": 1,
-   "export": 1,
-   "print": 1,
-   "read": 1,
-   "report": 1,
-   "role": "System Manager",
-   "share": 1,
-   "write": 1
-  }
- ],
- "sort_field": "sequence_no",
- "sort_order": "ASC",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
  "states": []
 }
