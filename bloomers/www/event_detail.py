@@ -96,13 +96,15 @@ def get_context(context):
         if not getattr(event, "published", 0):
             frappe.throw(_("Event not found"), frappe.PageNotFoundError)
 
-        # Fetch child images
-        event_images = frappe.get_all(
-            "Bloomers Event Images",
-            filters={"parent": event.name},
-            fields=["image", "caption", "sequence_no"],
-            order_by="sequence_no asc",
-        )
+        # Get event images from the child table (same as API approach)
+        event_images = []
+        if hasattr(event, 'events_images') and event.events_images:
+            for img in event.events_images:
+                event_images.append({
+                    "image": img.image,
+                    "caption": img.caption,
+                    "sequence_no": img.sequence_no
+                })
 
         # Debug logging for image issues
         try:

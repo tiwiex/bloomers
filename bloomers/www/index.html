@@ -345,6 +345,50 @@
         </div>
     </div>
 
+    <!-- Event Photo Gallery Modal -->
+    <div id="eventGalleryModal" class="custom-modal" style="display: none;">
+        <div class="custom-modal-content gallery-modal">
+            <div class="custom-modal-header bg-primary text-white">
+                <h2 class="custom-modal-title" id="eventGalleryTitle">
+                    <i class="fas fa-images me-3"></i>Event Gallery
+                </h2>
+                <button type="button" class="custom-close-btn" onclick="closeEventGalleryModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="custom-modal-body">
+                <div class="container-fluid">
+                    <div id="eventGalleryContent">
+                        <div class="text-center py-5">
+                            <div class="custom-spinner"></div>
+                            <p class="mt-3">Loading gallery...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="custom-modal-footer bg-light">
+                <button type="button" class="btn btn-secondary" onclick="closeEventGalleryModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Viewer Modal -->
+    <div id="imageModal" class="custom-modal" style="display: none;">
+        <div class="custom-modal-content image-modal">
+            <div class="custom-modal-header">
+                <h5 class="custom-modal-title" id="imageModalLabel">Image</h5>
+                <button type="button" class="custom-close-btn" onclick="closeImageModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="custom-modal-body p-0">
+                <div class="image-container">
+                    <img id="imageModalImg" src="" alt="" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal Overlay -->
     <div id="modalOverlay" class="modal-overlay" style="display: none;"></div>
 
@@ -398,6 +442,35 @@
         if (videoFrame) {
             videoFrame.src = '';
         }
+    }
+
+    function closeEventGalleryModal() {
+        hideModal('eventGalleryModal');
+    }
+
+    function openEventGalleryModal(eventId, eventTitle) {
+        const modalTitle = document.getElementById('eventGalleryTitle');
+        if (modalTitle) {
+            modalTitle.innerHTML = `<i class="fas fa-images me-3"></i>${eventTitle} - Gallery`;
+        }
+        
+        showModal('eventGalleryModal');
+        loadEventGallery(eventId);
+    }
+
+    function openImageModal(imageSrc, imageAlt) {
+        const imageModalImg = document.getElementById('imageModalImg');
+        const modalTitle = document.getElementById('imageModalLabel');
+        
+        if (imageModalImg) imageModalImg.src = imageSrc;
+        if (imageModalImg) imageModalImg.alt = imageAlt;
+        if (modalTitle) modalTitle.textContent = imageAlt;
+        
+        showModal('imageModal');
+    }
+
+    function closeImageModal() {
+        hideModal('imageModal');
     }
 
     function openEventsModal() {
@@ -634,6 +707,88 @@
         window.location.href = `/event_detail/${eventId}`;
     }
 
+    function loadEventGallery(eventId) {
+        const galleryContent = document.getElementById('eventGalleryContent');
+        
+        if (galleryContent) {
+            // Show loading state
+            galleryContent.innerHTML = `
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-3">Loading event gallery...</p>
+                </div>
+            `;
+        }
+        
+        // Fetch event details including images
+        fetch(`/api/method/bloomers_land_school.api.event_details.get_event_details?event_id=${eventId}`)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('Event Gallery API Data:', data);
+                if (galleryContent && data && data.message) {
+                    const event = data.message;
+                    
+                    if (event.event_images && event.event_images.length > 0) {
+                        let galleryHtml = `
+                            <div class="row g-4">
+                                <div class="col-12">
+                                    <div class="text-center mb-4">
+                                        <h4>${event.title}</h4>
+                                        <p class="text-muted">${event.description ? event.description.substring(0, 200) + '...' : ''}</p>
+                                    </div>
+                                </div>
+                        `;
+                        
+                        event.event_images.forEach((img, index) => {
+                            galleryHtml += `
+                                <div class="col-lg-3 col-md-4 col-sm-6">
+                                    <div class="gallery-item">
+                                        <img src="${img.image}" 
+                                             class="img-fluid rounded shadow-sm" 
+                                             alt="${img.caption || 'Event Image'}" 
+                                             style="width: 100%; height: 250px; object-fit: cover; cursor: pointer;"
+                                             onclick="openImageModal('${img.image}', '${img.caption || 'Event Image'}')">
+                                        ${img.caption ? `<p class="mt-2 text-center text-muted small">${img.caption}</p>` : ''}
+                                    </div>
+                                </div>
+                            `;
+                        });
+                        
+                        galleryHtml += '</div>';
+                        galleryContent.innerHTML = galleryHtml;
+                    } else {
+                        galleryContent.innerHTML = `
+                            <div class="text-center py-5">
+                                <div class="mb-4">
+                                    <i class="fa fa-images fa-5x text-muted"></i>
+                                </div>
+                                <h4 class="mb-3">No Images Available</h4>
+                                <p class="text-muted">This event doesn't have any gallery images yet.</p>
+                            </div>
+                        `;
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error loading event gallery:', error);
+                if (galleryContent) {
+                    galleryContent.innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="fa fa-exclamation-triangle me-2"></i>
+                            Error loading event gallery. Please try again later.
+                        </div>
+                    `;
+                }
+            });
+    }
+
     function openVideoDetails(videoId) {
         // Close the videos modal first
         closeVideosModal();
@@ -688,6 +843,8 @@
                 closeEventsModal();
                 closeVideosModal();
                 closeVideoModal();
+                closeEventGalleryModal();
+                closeImageModal();
             });
         }
 
@@ -697,6 +854,8 @@
                 closeEventsModal();
                 closeVideosModal();
                 closeVideoModal();
+                closeEventGalleryModal();
+                closeImageModal();
             }
         });
 
@@ -809,6 +968,16 @@
     .custom-modal-content.video-modal {
         max-width: 800px;
         max-height: 600px;
+    }
+
+    .custom-modal-content.gallery-modal {
+        max-width: 1200px;
+        max-height: 90%;
+    }
+
+    .custom-modal-content.image-modal {
+        max-width: 1000px;
+        max-height: 90%;
     }
 
     .custom-modal-header {
@@ -926,6 +1095,34 @@
         width: 100%;
         height: 100%;
         border: none;
+    }
+
+    .image-container {
+        text-align: center;
+        max-height: 80vh;
+        overflow: hidden;
+    }
+
+    .image-container img {
+        max-width: 100%;
+        max-height: 80vh;
+        object-fit: contain;
+    }
+
+    .gallery-item {
+        transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover {
+        transform: scale(1.05);
+    }
+
+    .gallery-item img {
+        transition: all 0.3s ease;
+    }
+
+    .gallery-item:hover img {
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
     }
 
     /* Card Hover Effects */
