@@ -15,18 +15,21 @@
   {
    "fieldname": "image",
    "fieldtype": "Attach Image",
+   "in_list_view": 1,
    "label": "Event Image",
    "reqd": 1
   },
   {
    "fieldname": "caption",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Image Caption"
   },
   {
    "default": "1",
    "fieldname": "sequence_no",
    "fieldtype": "Int",
+   "in_list_view": 1,
    "label": "Sequence No"
   }
  ],
@@ -38,6 +41,7 @@
  "name": "Bloomers Event Images",
  "naming_rule": "Expression",
  "owner": "Administrator",
+ "script": "bloomers_land_school.doctype.bloomers_event_images.bloomers_event_images",
  "permissions": [
   {
    "create": 1,
