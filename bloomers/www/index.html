@@ -630,15 +630,8 @@
         // Close the events modal first
         closeEventsModal();
         
-        // For now, show an alert - you can implement a detailed modal later
-        alert(`Event Details for: ${eventId}`);
-        
-        // You can implement a detailed event modal here later
-        // fetch(`/api/method/bloomers_land_school.api.event_details.get_event_details?event_id=${eventId}`)
-        //     .then(response => response.json())
-        //     .then(data => {
-        //         // Show detailed event modal
-        //     });
+        // Navigate to the event detail page
+        window.location.href = `/event_details/${eventId}`;
     }
 
     function openVideoDetails(videoId) {
