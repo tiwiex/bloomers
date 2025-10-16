@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\":\"tavdSveLd8\",\"type\":\"header\",\"data\":{\"text\":\"<span style=\\\"font-size: 18px; letter-spacing: 0.18px;\\\"><b>THE BLOOMERSLAND SCHOOL</b></span>\",\"col\":12}},{\"id\":\"Ixbmr9r9AV\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bloomers Photo Gallery\",\"col\":3}},{\"id\":\"eBVSfNG7iP\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bloomers Events\",\"col\":3}},{\"id\":\"PoMyVxu33U\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bloomers Videos\",\"col\":3}},{\"id\":\"3Vlj_nd4tR\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bloomers Slider\",\"col\":3}},{\"id\":\"fSxZaMG2OX\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bloomers Categories\",\"col\":3}},{\"id\":\"3YX6YnD1gq\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Guardians\",\"col\":3}},{\"id\":\"IIE2p1xCzG\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Testimonials\",\"col\":3}},{\"id\":\"hIW5O0u0Wc\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bloomers Settings\",\"col\":3}}]",
+ "content": "[{\"id\":\"tavdSveLd8\",\"type\":\"header\",\"data\":{\"text\":\"<span style=\\\"font-size: 18px; letter-spacing: 0.18px;\\\"><b>THE BLOOMERSLAND SCHOOL</b></span>\",\"col\":12}},{\"id\":\"Ixbmr9r9AV\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bloomers Photo Gallery\",\"col\":3}},{\"id\":\"eBVSfNG7iP\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bloomers Events\",\"col\":3}},{\"id\":\"PoMyVxu33U\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bloomers Videos\",\"col\":3}},{\"id\":\"3Vlj_nd4tR\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bloomers Slider\",\"col\":3}},{\"id\":\"7dorFG4CPZ\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bloomers Classes\",\"col\":3}},{\"id\":\"fSxZaMG2OX\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bloomers Categories\",\"col\":3}},{\"id\":\"3YX6YnD1gq\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Guardians\",\"col\":3}},{\"id\":\"IIE2p1xCzG\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Testimonials\",\"col\":3}},{\"id\":\"hIW5O0u0Wc\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bloomers Settings\",\"col\":3}}]",
  "creation": "2025-10-06 21:07:39.428431",
  "custom_blocks": [],
  "docstatus": 0,
@@ -13,7 +13,7 @@
  "is_hidden": 0,
  "label": "Bloomers",
  "links": [],
- "modified": "2025-10-16 21:11:29.461106",
+ "modified": "2025-10-16 22:26:33.790427",
  "modified_by": "Administrator",
  "module": "Bloomers Land School",
  "name": "Bloomers",
@@ -61,6 +61,14 @@
    "doc_view": "List",
    "label": "Bloomers Photo Gallery",
    "link_to": "Bloomers Photo Gallery",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Bloomers Classes",
+   "link_to": "Bloomers Classes",
    "stats_filter": "[]",
    "type": "DocType"
   },
