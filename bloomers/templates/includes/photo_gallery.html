@@ -1,6 +1,6 @@
 {% set gallery_images = frappe.get_all('Bloomers Photo Gallery', 
     fields=['image', 'title', 'category'], 
-    filters={'published': 1}, 
+    filters={'published': 1, 'is_event_image': 0}, 
     order_by='creation desc',
     limit=6) %}
 

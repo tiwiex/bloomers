@@ -8,11 +8,11 @@ def get_context(context):
         {"label": _("Photo Gallery"), "route": "/photo-gallery"}
     ]
     
-    # Get all published gallery images
+    # Get all published gallery images (excluding event images)
     context.gallery_images = frappe.get_all(
         'Bloomers Photo Gallery',
         fields=['name', 'image', 'title', 'category', 'description'],
-        filters={'published': 1},
+        filters={'published': 1, 'is_event_image': 0},
         order_by='creation desc'
     )
     

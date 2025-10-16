@@ -13,7 +13,7 @@
             <div class="btn-group" role="group">
                 <button type="button" class="btn btn-outline-primary active" data-filter="all">All</button>
                 {% set categories = frappe.get_all('Bloomers Photo Gallery', 
-                    filters={'published': 1}, 
+                    filters={'published': 1, 'is_event_image': 0}, 
                     fields=['category'], 
                     distinct=True) %}
                 {% for cat in categories %}
@@ -28,7 +28,7 @@
         <div class="row g-4">
             {% set gallery_images = frappe.get_all('Bloomers Photo Gallery', 
                 fields=['name', 'image', 'title', 'category', 'description'], 
-                filters={'published': 1}, 
+                filters={'published': 1, 'is_event_image': 0}, 
                 order_by='creation desc') %}
                 
             {% for img in gallery_images %}
