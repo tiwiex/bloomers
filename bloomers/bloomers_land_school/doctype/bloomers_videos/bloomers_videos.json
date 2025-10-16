@@ -50,11 +50,10 @@
    "fieldtype": "Column Break"
   },
   {
-   "default": "General",
    "fieldname": "category",
-   "fieldtype": "Select",
+   "fieldtype": "Link",
    "label": "Category",
-   "options": "General\nSchool Activities\nEducational\nCultural Events\nSports\nArts & Crafts\nMusic & Dance\nParent Testimonials\nSchool Tours"
+   "options": "Bloomers Category"
   },
   {
    "fieldname": "duration",

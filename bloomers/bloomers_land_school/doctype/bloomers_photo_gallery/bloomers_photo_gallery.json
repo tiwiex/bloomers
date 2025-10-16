@@ -37,10 +37,10 @@
   },
   {
    "fieldname": "category",
-   "fieldtype": "Select",
+   "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Category",
-   "options": "School Events\nSports Day\nAnnual Day\nCultural Fest\nScience Fair\nField Trips\nClass Activities\nAward Ceremonies\nGuest Lectures\nWorkshops",
+   "options": "Bloomers Category",
    "reqd": 1
   },
   {

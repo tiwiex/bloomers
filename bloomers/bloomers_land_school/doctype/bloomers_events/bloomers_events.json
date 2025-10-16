@@ -9,6 +9,7 @@
    "title",
    "description",
    "featured_image",
+   "category",
    "published",
    "section_break_4",
    "events_images"
@@ -32,6 +33,12 @@
    "fieldtype": "Attach Image",
    "label": "Featured Image (Thumbnail)",
    "reqd": 1
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Link",
+   "label": "Category",
+   "options": "Bloomers Category"
   },
   {
    "fieldname": "published",
