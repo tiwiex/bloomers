@@ -96,15 +96,30 @@ def get_context(context):
         if not getattr(event, "published", 0):
             frappe.throw(_("Event not found"), frappe.PageNotFoundError)
 
-        # Get event images from the child table (same as API approach)
+        # Get event images from photo gallery
         event_images = []
-        if hasattr(event, 'events_images') and event.events_images:
-            for img in event.events_images:
+        try:
+            # Fetch images from photo gallery where is_event_image=1 and event=current event
+            gallery_images = frappe.get_all(
+                "Bloomers Photo Gallery",
+                filters={
+                    "is_event_image": 1,
+                    "event": event.name,
+                    "published": 1
+                },
+                fields=["name", "image", "title", "description"],
+                order_by="creation desc"
+            )
+            
+            for img in gallery_images:
                 event_images.append({
                     "image": img.image,
-                    "caption": img.caption,
-                    "sequence_no": img.sequence_no
+                    "caption": img.title or img.description or "",
+                    "sequence_no": 0  # We'll use creation order for now
                 })
+        except Exception as e:
+            frappe.log_error(f"Error fetching event images from photo gallery: {str(e)}")
+            event_images = []
 
         # Debug logging for image issues
         try:
@@ -117,7 +132,7 @@ def get_context(context):
 
         # Add event and related data to context
         context.event = event
-        context.event.events_images = event_images
+        context.event_images = event_images
         context.title = event.title
         context.meta_description = (
             event.description[:160] if getattr(event, "description", None) else f"Details about {event.title}"

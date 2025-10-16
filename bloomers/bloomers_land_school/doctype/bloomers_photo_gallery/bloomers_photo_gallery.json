@@ -12,13 +12,15 @@
  "creation": "2025-10-15 10:26:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "field_order": [
-  "title",
-  "image",
-  "category",
-  "published",
-  "description"
- ],
+  "field_order": [
+   "title",
+   "image",
+   "category",
+   "is_event_image",
+   "event",
+   "published",
+   "description"
+  ],
  "fields": [
   {
    "fieldname": "title",
@@ -42,6 +44,22 @@
    "label": "Category",
    "options": "Bloomers Category",
    "reqd": 1
+  },
+  {
+   "fieldname": "is_event_image",
+   "fieldtype": "Check",
+   "default": "0",
+   "in_list_view": 1,
+   "label": "Is Event Image",
+   "description": "Check this if this image is related to a specific event"
+  },
+  {
+   "fieldname": "event",
+   "fieldtype": "Link",
+   "label": "Event",
+   "options": "Bloomers Events",
+   "depends_on": "is_event_image",
+   "description": "Select the event this image belongs to (only required if Is Event Image is checked)"
   },
   {
    "fieldname": "published",

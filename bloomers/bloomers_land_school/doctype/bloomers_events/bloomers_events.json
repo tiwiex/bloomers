@@ -10,9 +10,7 @@
    "description",
    "featured_image",
    "category",
-   "published",
-   "section_break_4",
-   "events_images"
+   "published"
   ],
  "fields": [
   {
@@ -46,18 +44,6 @@
    "label": "Published",
    "default": 1,
    "description": "Check this to make the event visible on the website"
-  },
-  {
-   "fieldname": "section_break_4",
-   "fieldtype": "Section Break"
-  },
-  {
-   "fieldname": "events_images",
-   "fieldtype": "Table",
-   "label": "Event Images",
-   "options": "Bloomers Event Images",
-   "reqd": 0,
-   "in_standard_filter": 1
   }
  ],
  "index_web_pages_for_search": 1,
