@@ -6,19 +6,19 @@
             <p>At Bloomers Land School, our classes are thoughtfully designed to provide comprehensive education from Early Years to Primary levels. We maintain small class sizes to ensure personalized attention, following both the Nigerian and American curriculum standards. Our approach combines academic excellence with character development, preparing students for future success.</p>
         </div>
         <div class="row g-4">
+            {% for class_item in classes_data %}
             <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
                 <div class="classes-item">
                     <div class="bg-light rounded-circle w-75 mx-auto p-3">
-                        <img class="img-fluid rounded-circle" src="/assets/bloomers/img/budders.jpg" alt="Budders">
+                        <img class="img-fluid rounded-circle" src="{{ class_item.bloomers_class_image }}" alt="{{ class_item.bloomers_class_name }}">
                     </div>
                     <div class="bg-light rounded p-4 pt-5 mt-n5">
-                        <a class="d-block text-center h3 mt-3 mb-4" href="">Budders Room</a>
- 
+                        <a class="d-block text-center h3 mt-3 mb-4" href="">{{ class_item.bloomers_class_name }}</a>
                         <div class="row g-1">
                             <div class="col-4">
                                 <div class="border-top border-3 border-primary pt-2">
                                     <h6 class="text-primary mb-1">Age:</h6>
-                                    <small>2-3 Years</small>
+                                    <small>{{ class_item.bloomers_class_age }}</small>
                                 </div>
                             </div>
                             <div class="col-4">
@@ -27,190 +27,26 @@
                             <div class="col-4">
                                 <div class="border-top border-3 border-primary pt-2 text-end">
                                     <h6 class="text-primary mb-1">Capacity:</h6>
-                                    <small>12-15</small>
+                                    <small>{{ class_item.bloomers_class_capacity }}</small>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-                <div class="classes-item">
-                    <div class="bg-light rounded-circle w-75 mx-auto p-3">
-                        <img class="img-fluid rounded-circle" src="/assets/bloomers/img/planters.jpg" alt="Planters">
-                    </div>
-                    <div class="bg-light rounded p-4 pt-5 mt-n5">
-                        <a class="d-block text-center h3 mt-3 mb-4" href="">Planters Room</a>
-                        <div class="row g-1">
-                            <div class="col-4">
-                                <div class="border-top border-3 border-primary pt-2">
-                                    <h6 class="text-primary mb-1">Age:</h6>
-                                    <small>4-6 Years</small>
-                                </div>
-                            </div>
-                            <div class="col-4">
-                                <!-- Spacer column -->
-                            </div>
-                            <div class="col-4">
-                                <div class="border-top border-3 border-primary pt-2 text-end">
-                                    <h6 class="text-primary mb-1">Capacity:</h6>
-                                    <small>12-15</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+            {% else %}
+            <div class="col-12 text-center">
+                <div class="alert alert-info">
+                    <h4>No classes found</h4>
+                    <p>There are currently no published classes available.</p>
+                    <p>Please check back later or contact the administrator to add classes.</p>
                 </div>
             </div>
-            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
-                <div class="classes-item">
-                    <div class="bg-light rounded-circle w-75 mx-auto p-3">
-                        <img class="img-fluid rounded-circle" src="/assets/bloomers/img/seeders.jpg" alt="Seeders">
-                    </div>
-                    <div class="bg-light rounded p-4 pt-5 mt-n5">
-                        <a class="d-block text-center h3 mt-3 mb-4" href="">Seeders Room</a>
-                        <div class="row g-1">
-                            <div class="col-4">
-                                <div class="border-top border-3 border-primary pt-2">
-                                    <h6 class="text-primary mb-1">Age:</h6>
-                                    <small>12-24 Months</small>
-                                </div>
-                            </div>
-                            <div class="col-4">
-                                <!-- Spacer column -->
-                            </div>
-                            <div class="col-4">
-                                <div class="border-top border-3 border-primary pt-2 text-end">
-                                    <h6 class="text-primary mb-1">Capacity:</h6>
-                                    <small>12-15</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-                <div class="classes-item">
-                    <div class="bg-light rounded-circle w-75 mx-auto p-3">
-                        <img class="img-fluid rounded-circle" src="/assets/bloomers/img/rooters.jpg" alt="Rooters">
-                    </div>
-                    <div class="bg-light rounded p-4 pt-5 mt-n5">
-                        <a class="d-block text-center h3 mt-3 mb-4" href="">Rooters Room</a>
-                        <div class="row g-1">
-                            <div class="col-4">
-                                <div class="border-top border-3 border-primary pt-2">
-                                    <h6 class="text-primary mb-1">Age:</h6>
-                                    <small>3-4 Years</small>
-                                </div>
-                            </div>
-                            <div class="col-4">
-                                <!-- Spacer column -->
-                            </div>
-                            <div class="col-4">
-                                <div class="border-top border-3 border-primary pt-2 text-end">
-                                    <h6 class="text-primary mb-1">Capacity:</h6>
-                                    <small>12-15</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-                <div class="classes-item">
-                    <div class="bg-light rounded-circle w-75 mx-auto p-3">
-                        <img class="img-fluid rounded-circle" src="/assets/bloomers/img/gradeone.jpg" alt="Grade One">
-                    </div>
-                    <div class="bg-light rounded p-4 pt-5 mt-n5">
-                        <a class="d-block text-center h3 mt-3 mb-4" href="">Grade One</a>
-                        <div class="row g-1">
-                            <div class="col-4">
-                                <div class="border-top border-3 border-primary pt-2">
-                                    <h6 class="text-primary mb-1">Age:</h6>
-                                    <small>5-6 Years</small>
-                                </div>
-                            </div>
-                            <div class="col-4">
-                                <!-- Spacer column -->
-                            </div>
-                            <div class="col-4">
-                                <div class="border-top border-3 border-primary pt-2 text-end">
-                                    <h6 class="text-primary mb-1">Capacity:</h6>
-                                    <small>12-15</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.7s">
-                <div class="classes-item">
-                    <div class="bg-light rounded-circle w-75 mx-auto p-3">
-                        <img class="img-fluid rounded-circle" src="/assets/bloomers/img/gradetwo.png" alt="Grade Two">
-                    </div>
-                    <div class="bg-light rounded p-4 pt-5 mt-n5">
-                        <a class="d-block text-center h3 mt-3 mb-4" href="">Grade Two</a>
-                        <div class="row g-1">
-                            <div class="col-4">
-                                <div class="border-top border-3 border-primary pt-2">
-                                    <h6 class="text-primary mb-1">Age:</h6>
-                                    <small>6-7 Years</small>
-                                </div>
-                            </div>
-                            <div class="col-4">
-                                <!-- Spacer column -->
-                            </div>
-                            <div class="col-4">
-                                <div class="border-top border-3 border-primary pt-2 text-end">
-                                    <h6 class="text-primary mb-1">Capacity:</h6>
-                                    <small>10-15</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!--
-            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
-                <div class="classes-item">
-                    <div class="bg-light rounded-circle w-75 mx-auto p-3">
-                        <img class="img-fluid rounded-circle" src="/assets/bloomers/img/classes-6.jpg" alt="">
-                    </div>
-                    <div class="bg-light rounded p-4 pt-5 mt-n5">
-                        <a class="d-block text-center h3 mt-3 mb-4" href="">Physical Education</a>
-                        <div class="d-flex align-items-center justify-content-between mb-4">
-                            <div class="d-flex align-items-center">
-                                <div class="ms-3">
-                                    <h6 class="text-primary mb-1">Samuel Okafor</h6>
-                                    <small>Teacher</small>
-                                </div>
-                            </div>
-                            <span class="bg-primary text-white rounded-pill py-2 px-3">₦42,000</span>
-                        </div>
-                        <div class="row g-1">
-                            <div class="col-4">
-                                <div class="border-top border-3 border-primary pt-2">
-                                    <h6 class="text-primary mb-1">Age:</h6>
-                                    <small>4-8 Years</small>
-                                </div>
-                            </div>
-                            <div class="col-4">
-                                <div class="border-top border-3 border-primary pt-2">
-                                    <h6 class="text-primary mb-1">Time:</h6>
-                                    <small>3-4 PM</small>
-                                </div>
-                            </div>
-                            <div class="col-4">
-                                <div class="border-top border-3 border-primary pt-2">
-                                    <h6 class="text-primary mb-1">Capacity:</h6>
-                                    <small>35 Kids</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            -->
+            {% endfor %}
         </div>
     </div>
 </div>
 <!-- Classes End -->
+
+
+
