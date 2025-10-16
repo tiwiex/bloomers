@@ -13,6 +13,10 @@
     {%- endif -%}
 {%- endfor -%}
 
+<!-- Debug: Show data in HTML comments -->
+<!-- Gallery images count: {{ gallery_images|length }} -->
+<!-- Categories: {{ categories|join(', ') }} -->
+
 {{ super() }}
 
 <!-- Header Start -->
@@ -77,7 +81,17 @@
             </div>
             {% else %}
             <div class="col-12 text-center">
-                <div class="alert alert-info">No gallery images found. Please check back later.</div>
+                <div class="alert alert-info">
+                    <h4>No gallery images found</h4>
+                    <p>There are currently no published images in the photo gallery.</p>
+                    <p><strong>Debug Info:</strong></p>
+                    <ul class="text-left">
+                        <li>Total images in database: {{ frappe.db.count('Bloomers Photo Gallery') }}</li>
+                        <li>Published images: {{ gallery_images|length }}</li>
+                        <li>Available categories: {{ categories|length }}</li>
+                    </ul>
+                    <p>Please check back later or contact the administrator to add images.</p>
+                </div>
             </div>
             {% endfor %}
         </div>
@@ -85,41 +99,140 @@
 </div>
 <!-- Gallery End -->
 
-{% endblock %}
-
-{% block script %}
 <script>
-// Category filter
-const filterButtons = document.querySelectorAll('[data-filter]');
-const galleryItems = document.querySelectorAll('[data-category]');
+console.log('Photo gallery script loaded');
 
-filterButtons.forEach(button => {
-    button.addEventListener('click', () => {
-        const filter = button.getAttribute('data-filter');
-        
-        // Update active button
-        filterButtons.forEach(btn => btn.classList.remove('active'));
-        button.classList.add('active');
-        
-        // Filter items
-        galleryItems.forEach(item => {
-            const itemCategory = item.getAttribute('data-category');
-            if (filter === 'all' || !filter || itemCategory === filter) {
-                item.style.display = 'block';
-            } else {
-                item.style.display = 'none';
-            }
-        });
-    });
-});
+// JavaScript is working
+console.log('JavaScript is working!');
 
-// Initialize gallery items with base template's modal
+// Test if we can find elements immediately
+setTimeout(function() {
+    const testButtons = document.querySelectorAll('[data-filter]');
+    const testItems = document.querySelectorAll('.col-lg-4[data-category]');
+    console.log('Immediate test - Buttons:', testButtons.length, 'Items:', testItems.length);
+}, 100);
+
+// Initialize gallery when DOM is fully loaded
 document.addEventListener('DOMContentLoaded', function() {
+    console.log('Photo gallery DOM loaded');
+    
     // Make sure the base template's modal functions are available
     if (typeof window.openImageModal !== 'function') {
         console.warn('Base template modal functions not found. Image modal may not work correctly.');
     }
+
+    // Category filter
+    const filterButtons = document.querySelectorAll('[data-filter]');
+    const galleryItems = document.querySelectorAll('.col-lg-4[data-category]');
+
+    // Debug: Log categories and items
+    console.log('Filter buttons found:', filterButtons.length);
+    console.log('Gallery items found:', galleryItems.length);
+    
+    if (filterButtons.length === 0) {
+        console.warn('No filter buttons found! Check if categories exist.');
+    }
+    
+    if (galleryItems.length === 0) {
+        console.warn('No gallery items found! Check if images exist and are published.');
+    }
+    
+    // Debug: Log each item's category
+    galleryItems.forEach((item, index) => {
+        const category = item.getAttribute('data-category');
+        console.log(`Item ${index}: category="${category}"`);
+    });
+    
+    // Debug: Log filter buttons
+    filterButtons.forEach((btn, index) => {
+        const filter = btn.getAttribute('data-filter');
+        console.log(`Button ${index}: filter="${filter}", text="${btn.textContent}"`);
+    });
+
+    // Add click event to filter buttons
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            const filter = this.getAttribute('data-filter');
+            
+            console.log('Filter clicked:', filter);
+            
+            // Update active button
+            filterButtons.forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.remove('btn-primary');
+                btn.classList.add('btn-outline-primary');
+            });
+            this.classList.add('active');
+            this.classList.add('btn-primary');
+            this.classList.remove('btn-outline-primary');
+            
+            // Filter items
+            galleryItems.forEach(item => {
+                const itemCategory = item.getAttribute('data-category');
+                console.log('Item category:', itemCategory, 'Filter:', filter);
+                
+                if (filter === 'all' || filter === '' || itemCategory === filter) {
+                    item.style.display = 'block';
+                    item.style.opacity = '0';
+                    // Add animation class for fade in effect
+                    setTimeout(() => {
+                        item.style.animation = 'fadeIn 0.5s ease-in-out';
+                        item.style.opacity = '1';
+                    }, 10);
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
+    
+    // Ensure cursor pointer on gallery items
+    galleryItems.forEach(item => {
+        const galleryItem = item.querySelector('.gallery-item');
+        if (galleryItem) {
+            galleryItem.style.cursor = 'pointer';
+            
+            // Add click event as fallback
+            galleryItem.addEventListener('click', function(e) {
+                e.preventDefault();
+                const image = this.querySelector('img');
+                const title = this.getAttribute('data-title') || 'Gallery Image';
+                if (image && image.src) {
+                    console.log('Gallery item clicked:', title);
+                    if (typeof window.openImageModal === 'function') {
+                        window.openImageModal(image.src, title);
+                    } else {
+                        console.error('openImageModal function not found');
+                    }
+                }
+            });
+        }
+    });
+
+    // Initialize with 'All' selected
+    const allButton = document.querySelector('[data-filter="all"]');
+    if (allButton) {
+        allButton.click();
+    }
 });
+
+// Add fadeIn animation if not exists
+if (!document.querySelector('style#gallery-animations')) {
+    const style = document.createElement('style');
+    style.id = 'gallery-animations';
+    style.textContent = `
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .gallery-item {
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+    `;
+    document.head.appendChild(style);
+}
 </script>
 
 <style>
@@ -138,17 +251,13 @@ document.addEventListener('DOMContentLoaded', function() {
     flex-direction: column;
 }
 
-.gallery-item, 
-.gallery-item * {
-    cursor: pointer !important;
-}
-
 .gallery-image-container {
     position: relative;
     width: 100%;
     padding-top: 75%; /* 4:3 aspect ratio */
     overflow: hidden;
     background: #f8f9fa;
+    cursor: pointer;
 }
 
 .gallery-image-container img {
@@ -159,6 +268,7 @@ document.addEventListener('DOMContentLoaded', function() {
     height: 100%;
     object-fit: cover;
     transition: transform 0.3s ease;
+    cursor: pointer;
 }
 
 .gallery-item:hover .gallery-image-container img {
@@ -177,6 +287,7 @@ document.addEventListener('DOMContentLoaded', function() {
     justify-content: center;
     opacity: 0;
     transition: opacity 0.3s ease;
+    cursor: pointer;
 }
 
 .gallery-item:hover .gallery-overlay {
@@ -187,6 +298,7 @@ document.addEventListener('DOMContentLoaded', function() {
     color: white;
     font-size: 2.5rem;
     transition: transform 0.3s ease;
+    cursor: pointer;
 }
 
 .gallery-item:hover .gallery-overlay i {
@@ -214,4 +326,5 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 }
 </style>
+
 {% endblock %}
