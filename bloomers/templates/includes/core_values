@@ -6,68 +6,227 @@
             <p class="mb-5 text-dark">At Bloomersland, we nurture these essential values in every child, helping them grow into well-rounded individuals.</p>
         </div>
         <div class="row g-4">
+            <!-- Beauty -->
             <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-                <div class="bg-white rounded shadow-sm p-4 h-100 text-center">
-                    <div class="bg-gradient-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
-                        <i class="fas fa-paint-brush fa-2x text-white"></i>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="bg-white rounded shadow-sm p-4 h-100 text-center">
+                                <div class="bg-gradient-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                    <i class="fas fa-paint-brush fa-2x text-white"></i>
+                                </div>
+                                <h5 class="mb-3 text-primary">Beauty</h5>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="bg-gradient-primary text-white rounded shadow-sm p-4 h-100 d-flex flex-column justify-content-center text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-paint-brush fa-3x text-white"></i>
+                                </div>
+                                <h5 class="mb-3 text-white">Beauty</h5>
+                                <p class="small mb-3">We nurture appreciation for beauty in art, nature, and human expression. Children learn to create, appreciate, and find beauty in everyday moments.</p>
+                                <div class="mt-auto">
+                                    <small class="text-white-50">"Beauty is found in the eye of the beholder"</small>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <h5 class="mb-3 text-primary">Beauty</h5>
                 </div>
             </div>
+
+            <!-- Love -->
             <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
-                <div class="bg-white rounded shadow-sm p-4 h-100 text-center">
-                    <div class="bg-gradient-secondary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
-                        <i class="fas fa-heart fa-2x text-white"></i>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="bg-white rounded shadow-sm p-4 h-100 text-center">
+                                <div class="bg-gradient-secondary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                    <i class="fas fa-heart fa-2x text-white"></i>
+                                </div>
+                                <h5 class="mb-3 text-success">Love</h5>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="bg-gradient-secondary text-white rounded shadow-sm p-4 h-100 d-flex flex-column justify-content-center text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-heart fa-3x text-white"></i>
+                                </div>
+                                <h5 class="mb-3 text-white">Love</h5>
+                                <p class="small mb-3">We teach children to love themselves, others, and the world around them. Love is the foundation of all meaningful relationships and personal growth.</p>
+                                <div class="mt-auto">
+                                    <small class="text-white-50">"Love is the greatest gift we can give"</small>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <h5 class="mb-3 text-success">Love</h5>
                 </div>
             </div>
+
+            <!-- Openmindedness -->
             <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-                <div class="bg-white rounded shadow-sm p-4 h-100 text-center">
-                    <div class="bg-gradient-info rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
-                        <i class="fas fa-lightbulb fa-2x text-white"></i>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="bg-white rounded shadow-sm p-4 h-100 text-center">
+                                <div class="bg-gradient-info rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                    <i class="fas fa-lightbulb fa-2x text-white"></i>
+                                </div>
+                                <h5 class="mb-3 text-info">Openmindedness</h5>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="bg-gradient-info text-white rounded shadow-sm p-4 h-100 d-flex flex-column justify-content-center text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-lightbulb fa-3x text-white"></i>
+                                </div>
+                                <h5 class="mb-3 text-white">Openmindedness</h5>
+                                <p class="small mb-3">We encourage children to embrace new ideas, different perspectives, and diverse cultures. An open mind leads to endless possibilities and growth.</p>
+                                <div class="mt-auto">
+                                    <small class="text-white-50">"The mind is like a parachute - it works best when open"</small>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <h5 class="mb-3 text-info">Openmindedness</h5>
                 </div>
             </div>
+
+            <!-- Optimism -->
             <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.4s">
-                <div class="bg-white rounded shadow-sm p-4 h-100 text-center">
-                    <div class="bg-gradient-warning rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
-                        <i class="fas fa-sun fa-2x text-white"></i>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="bg-white rounded shadow-sm p-4 h-100 text-center">
+                                <div class="bg-gradient-warning rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                    <i class="fas fa-sun fa-2x text-white"></i>
+                                </div>
+                                <h5 class="mb-3 text-warning">Optimism</h5>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="bg-gradient-warning text-white rounded shadow-sm p-4 h-100 d-flex flex-column justify-content-center text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-sun fa-3x text-white"></i>
+                                </div>
+                                <h5 class="mb-3 text-white">Optimism</h5>
+                                <p class="small mb-3">We foster a positive outlook on life, teaching children to see opportunities in challenges and maintain hope even in difficult times.</p>
+                                <div class="mt-auto">
+                                    <small class="text-white-50">"Every cloud has a silver lining"</small>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <h5 class="mb-3 text-warning">Optimism</h5>
                 </div>
             </div>
+
+            <!-- Multi Culturalism -->
             <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
-                <div class="bg-white rounded shadow-sm p-4 h-100 text-center">
-                    <div class="bg-gradient-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
-                        <i class="fas fa-globe fa-2x text-white"></i>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="bg-white rounded shadow-sm p-4 h-100 text-center">
+                                <div class="bg-gradient-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                    <i class="fas fa-globe fa-2x text-white"></i>
+                                </div>
+                                <h5 class="mb-3 text-success">Multi Culturalism</h5>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="bg-gradient-success text-white rounded shadow-sm p-4 h-100 d-flex flex-column justify-content-center text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-globe fa-3x text-white"></i>
+                                </div>
+                                <h5 class="mb-3 text-white">Multi Culturalism</h5>
+                                <p class="small mb-3">We celebrate diversity and teach children to appreciate different cultures, traditions, and perspectives from around the world.</p>
+                                <div class="mt-auto">
+                                    <small class="text-white-50">"Unity in diversity makes us stronger"</small>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <h5 class="mb-3 text-success">Multi Culturalism</h5>
                 </div>
             </div>
+
+            <!-- Equality -->
             <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-                <div class="bg-white rounded shadow-sm p-4 h-100 text-center">
-                    <div class="bg-gradient-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
-                        <i class="fas fa-balance-scale fa-2x text-white"></i>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="bg-white rounded shadow-sm p-4 h-100 text-center">
+                                <div class="bg-gradient-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                    <i class="fas fa-balance-scale fa-2x text-white"></i>
+                                </div>
+                                <h5 class="mb-3 text-primary">Equality</h5>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="bg-gradient-primary text-white rounded shadow-sm p-4 h-100 d-flex flex-column justify-content-center text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-balance-scale fa-3x text-white"></i>
+                                </div>
+                                <h5 class="mb-3 text-white">Equality</h5>
+                                <p class="small mb-3">We teach children that everyone deserves respect, fairness, and equal opportunities regardless of background, gender, or abilities.</p>
+                                <div class="mt-auto">
+                                    <small class="text-white-50">"All children are created equal"</small>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <h5 class="mb-3 text-primary">Equality</h5>
                 </div>
             </div>
+
+            <!-- Righteousness -->
             <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.4s">
-                <div class="bg-white rounded shadow-sm p-4 h-100 text-center">
-                    <div class="bg-gradient-warning rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
-                        <i class="fas fa-star fa-2x text-white"></i>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="bg-white rounded shadow-sm p-4 h-100 text-center">
+                                <div class="bg-gradient-warning rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                    <i class="fas fa-star fa-2x text-white"></i>
+                                </div>
+                                <h5 class="mb-3 text-warning">Righteousness</h5>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="bg-gradient-warning text-white rounded shadow-sm p-4 h-100 d-flex flex-column justify-content-center text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-star fa-3x text-white"></i>
+                                </div>
+                                <h5 class="mb-3 text-white">Righteousness</h5>
+                                <p class="small mb-3">We instill strong moral values, teaching children to do what is right, stand up for justice, and make ethical decisions.</p>
+                                <div class="mt-auto">
+                                    <small class="text-white-50">"Do the right thing, even when no one is watching"</small>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <h5 class="mb-3 text-warning">Righteousness</h5>
                 </div>
             </div>
+
+            <!-- Self Awareness -->
             <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
-                <div class="bg-white rounded shadow-sm p-4 h-100 text-center">
-                    <div class="bg-gradient-info rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
-                        <i class="fas fa-user-circle fa-2x text-white"></i>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="bg-white rounded shadow-sm p-4 h-100 text-center">
+                                <div class="bg-gradient-info rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                    <i class="fas fa-user-circle fa-2x text-white"></i>
+                                </div>
+                                <h5 class="mb-3 text-info">Self Awareness</h5>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="bg-gradient-info text-white rounded shadow-sm p-4 h-100 d-flex flex-column justify-content-center text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-user-circle fa-3x text-white"></i>
+                                </div>
+                                <h5 class="mb-3 text-white">Self Awareness</h5>
+                                <p class="small mb-3">We help children understand their emotions, strengths, and areas for growth. Self-awareness is the foundation of emotional intelligence.</p>
+                                <div class="mt-auto">
+                                    <small class="text-white-50">"Know thyself to grow thyself"</small>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <h5 class="mb-3 text-info">Self Awareness</h5>
                 </div>
             </div>
         </div>
