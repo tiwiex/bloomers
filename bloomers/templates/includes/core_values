@@ -2,8 +2,8 @@
 <div class="container-xxl py-5 section-gradient-primary">
     <div class="container">
         <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
-            <h1 class="mb-4 text-white">Our Core Values</h1>
-            <p class="mb-5 text-white">At Bloomersland, we nurture these essential values in every child, helping them grow into well-rounded individuals.</p>
+            <h1 class="mb-4 text-warning">Our Core Values</h1>
+            <p class="mb-5 text-dark">At Bloomersland, we nurture these essential values in every child, helping them grow into well-rounded individuals.</p>
         </div>
         <div class="row g-4">
             <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
