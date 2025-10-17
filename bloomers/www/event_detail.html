@@ -13,8 +13,8 @@
         {% if event.featured_image %}
         <img src="{{ event.featured_image }}" class="w-100 h-100 position-absolute top-0 start-0" style="object-fit: cover; z-index: -1" alt="{{ event.title }}">
         {% else %}
-        <div class="w-100 h-100 position-absolute top-0 start-0 bg-light d-flex align-items-center justify-content-center" style="z-index: -1">
-            <i class="fa fa-calendar fa-5x text-muted"></i>
+        <div class="w-100 h-100 position-absolute top-0 start-0 bg-gradient-primary d-flex align-items-center justify-content-center" style="z-index: -1">
+            <i class="fa fa-calendar fa-5x text-white"></i>
         </div>
         {% endif %}
         <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(0, 0, 0, .3)"></div>
@@ -22,8 +22,8 @@
             <h1 class="display-2 text-white animated slideInDown mb-4">{{ event.title }}</h1>
             <nav aria-label="breadcrumb animated slideInDown">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="/">Home</a></li>
-                    <li class="breadcrumb-item"><a href="/events">Events</a></li>
+                    <li class="breadcrumb-item"><a href="/" class="text-white">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/events" class="text-white">Events</a></li>
                     <li class="breadcrumb-item text-white active" aria-current="page">{{ event.title }}</li>
                 </ol>
             </nav>
@@ -32,15 +32,15 @@
     <!-- Page Header End -->
 
     <!-- Event Details Start -->
-    <div class="container-xxl py-5">
+    <div class="container-xxl py-5 section-gradient-primary">
         <div class="container">
             <div class="row g-5">
                 <!-- Event Information -->
                 <div class="col-lg-8 wow fadeInUp" data-wow-delay="0.1s">
                     <div class="h-100">
-                        <h1 class="mb-4">{{ event.title }}</h1>
+                        <h1 class="mb-4 text-white">{{ event.title }}</h1>
                         
-                        <div class="mb-4">
+                        <div class="mb-4 text-white">
                             {{ event.description | safe }}
                         </div>
                     </div>
@@ -48,8 +48,8 @@
                 
                 <!-- Event Images Sidebar -->
                 <div class="col-lg-4 wow fadeInUp" data-wow-delay="0.5s">
-                    <div class="h-100">
-                        <h4 class="mb-4">Event Gallery</h4>
+                    <div class="h-100 card-vibrant p-4">
+                        <h4 class="mb-4 text-white">Event Gallery</h4>
                         {% if event_images %}
                             <div class="row g-3">
                                 {% for img in event_images %}
@@ -76,7 +76,7 @@
                                 {% endfor %}
                             </div>
                         {% else %}
-                            <p class="text-muted">No additional images available.</p>
+                            <p class="text-white">No additional images available.</p>
                         {% endif %}
                     </div>
                 </div>

@@ -39,17 +39,17 @@
     {% block head %}{% endblock %}
 </head>
 <body>
-    <div class="container-xxl bg-white p-0">
+    <div class="container-xxl bg-gradient-primary p-0">
         <!-- Spinner Start -->
-        <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
-            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+        <div id="spinner" class="show bg-gradient-primary position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-white" style="width: 3rem; height: 3rem;" role="status">
                 <span class="sr-only">Loading...</span>
             </div>
         </div>
         <!-- Spinner End -->
 
         <!-- Navbar Start -->
-        <nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top px-4 px-lg-5 py-lg-0">
+        <nav class="navbar navbar-expand-lg navbar-vibrant sticky-top px-4 px-lg-5 py-lg-0">
             <a href="/index.html" class="navbar-brand">
                 <img src="/assets/bloomers/img/logo1.png" alt="Bloomersland Logo" height="130">
             </a>
@@ -71,7 +71,7 @@
                     </div>
                     <a href="/contact" class="nav-item nav-link">Contact Us</a>
                 </div>
-                <a href="" class="btn btn-primary rounded-pill px-3 d-none d-lg-block">Join Us<i class="fa fa-arrow-right ms-3"></i></a>
+                <a href="" class="btn btn-gradient-primary rounded-pill px-3 d-none d-lg-block">Join Us<i class="fa fa-arrow-right ms-3"></i></a>
             </div>
         </nav>
         <!-- Navbar End -->
@@ -79,7 +79,7 @@
         {% block content %}{% endblock %}
 
         <!-- Footer Start -->
-        <div class="container-fluid bg-dark text-white-50 footer pt-5 mt-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container-fluid bg-gradient-footer text-white-50 footer pt-5 mt-5 wow fadeIn" data-wow-delay="0.1s">
             <div class="container py-5">
                 <div class="row g-5">
                     <div class="col-lg-4 col-md-6">
@@ -130,7 +130,7 @@
         <!-- Footer End -->
 
         <!-- Back to Top -->
-        <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+        <a href="#" class="btn btn-lg btn-gradient-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
     </div>
 
     <!-- Image Viewer Modal -->
@@ -357,6 +357,223 @@
             height: 200px;
             object-fit: cover;
             object-position: center;
+        }
+
+        /* Clean Professional Color Scheme */
+        :root {
+            --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            --secondary-gradient: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            --success-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --warning-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            --info-gradient: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            --dark-gradient: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+            --light-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            --rainbow-gradient: linear-gradient(45deg, #4f46e5, #059669, #f59e0b, #3b82f6);
+        }
+
+        /* Background Gradients */
+        .bg-gradient-primary {
+            background: var(--primary-gradient);
+        }
+
+        .bg-gradient-secondary {
+            background: var(--secondary-gradient);
+        }
+
+        .bg-gradient-success {
+            background: var(--success-gradient);
+        }
+
+        .bg-gradient-warning {
+            background: var(--warning-gradient);
+        }
+
+        .bg-gradient-info {
+            background: var(--info-gradient);
+        }
+
+        .bg-gradient-dark {
+            background: var(--dark-gradient);
+        }
+
+        .bg-gradient-light {
+            background: var(--light-gradient);
+        }
+
+        .bg-gradient-rainbow {
+            background: var(--rainbow-gradient);
+        }
+
+        .bg-gradient-footer {
+            background: linear-gradient(135deg, #1e40af 0%, #dc2626 50%, #1e40af 100%);
+        }
+
+        /* Button Gradients */
+        .btn-gradient-primary {
+            background: var(--primary-gradient);
+            border: none;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gradient-primary:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+            color: white;
+        }
+
+        .btn-gradient-secondary {
+            background: var(--secondary-gradient);
+            border: none;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gradient-secondary:hover {
+            background: linear-gradient(135deg, #ea580c 0%, #dc2626 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(249, 115, 22, 0.4);
+            color: white;
+        }
+
+        /* Navbar Clean Styling */
+        .navbar-vibrant {
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.95) 0%, rgba(124, 58, 237, 0.95) 100%);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(79, 70, 229, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-vibrant .navbar-brand {
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-vibrant .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+
+        .navbar-vibrant .nav-link {
+            color: white !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .navbar-vibrant .nav-link:hover {
+            color: #fbbf24 !important;
+            transform: translateY(-2px);
+        }
+
+        .navbar-vibrant .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: linear-gradient(90deg, #fbbf24, #f97316);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .navbar-vibrant .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .navbar-vibrant .dropdown-menu {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-top: 10px;
+        }
+
+        .navbar-vibrant .dropdown-item {
+            color: #333;
+            transition: all 0.3s ease;
+            border-radius: 10px;
+            margin: 2px 8px;
+        }
+
+        .navbar-vibrant .dropdown-item:hover {
+            background: var(--primary-gradient);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        /* Card Vibrant Styling */
+        .card-vibrant {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+            backdrop-filter: blur(10px);
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .card-vibrant:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Section Backgrounds - Clean and Professional */
+        .section-gradient-primary {
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.05) 0%, rgba(124, 58, 237, 0.05) 100%);
+        }
+
+        .section-gradient-secondary {
+            background: linear-gradient(135deg, rgba(5, 150, 105, 0.05) 0%, rgba(16, 185, 129, 0.05) 100%);
+        }
+
+        /* Text Gradients */
+        .text-gradient-primary {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .text-gradient-rainbow {
+            background: var(--rainbow-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            background: linear-gradient(-45deg, #3b82f6, #f97316, #10b981, #f59e0b);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Pulse Animation */
+        .pulse-vibrant {
+            animation: pulseVibrant 2s infinite;
+        }
+
+        @keyframes pulseVibrant {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
         }
 
         @media (max-width: 768px) {
