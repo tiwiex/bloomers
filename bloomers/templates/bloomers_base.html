@@ -145,6 +145,87 @@
         <a href="#" class="btn btn-lg btn-gradient-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
     </div>
 
+    <!-- Events Content Modal -->
+    <div id="eventsContentModal" class="custom-modal" style="display: none;">
+        <div class="custom-modal-content fullscreen">
+            <div class="custom-modal-header bg-primary text-white">
+                <h2 class="custom-modal-title">
+                    <i class="fas fa-calendar-alt me-3"></i>Recent Events
+                </h2>
+                <button type="button" class="custom-close-btn" onclick="closeEventsModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="custom-modal-body">
+                <div class="container-xxl">
+                    <div class="text-center mx-auto mb-5" style="max-width: 600px;">
+                        <p class="lead">Stay updated with our latest school events and activities!</p>
+                    </div>
+                    
+                    <div id="eventsModalContent">
+                        <div class="text-center py-5">
+                            <div class="custom-spinner"></div>
+                            <p class="mt-3">Loading events...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="custom-modal-footer bg-light">
+                <button type="button" class="btn btn-gradient-secondary" onclick="closeEventsModal()">Close</button>
+                <a href="/events" class="btn btn-gradient-primary">View All Events</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Videos Content Modal -->
+    <div id="videosContentModal" class="custom-modal" style="display: none;">
+        <div class="custom-modal-content fullscreen">
+            <div class="custom-modal-header bg-primary text-white">
+                <h2 class="custom-modal-title">
+                    <i class="fas fa-play-circle me-3"></i>Recent Videos
+                </h2>
+                <button type="button" class="custom-close-btn" onclick="closeVideosModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="custom-modal-body bg-light">
+                <div class="container-xxl">
+                    <div class="text-center mx-auto mb-5" style="max-width: 600px;">
+                        <p class="lead">Watch our latest videos showcasing school life and activities!</p>
+                    </div>
+                    
+                    <div id="videosModalContent">
+                        <div class="text-center py-5">
+                            <div class="custom-spinner"></div>
+                            <p class="mt-3">Loading videos...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="custom-modal-footer bg-light">
+                <button type="button" class="btn btn-gradient-secondary" onclick="closeVideosModal()">Close</button>
+                <a href="/videos" class="btn btn-gradient-primary">View All Videos</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Player Modal -->
+    <div id="videoModal" class="custom-modal" style="display: none;">
+        <div class="custom-modal-content video-modal">
+            <div class="custom-modal-header">
+                <h5 class="custom-modal-title" id="videoModalLabel">Video</h5>
+                <button type="button" class="custom-close-btn" onclick="closeVideoModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="custom-modal-body p-0">
+                <div class="video-container">
+                    <iframe id="videoFrame" src="" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Image Viewer Modal -->
     <div id="imageModal" class="custom-modal" style="display: none;">
         <div class="custom-modal-content image-modal">
@@ -662,7 +743,235 @@
             font-size: 18px;
         }
 
+        /* Custom Modal Styles */
+        .custom-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1050;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .custom-modal-content {
+            background: white;
+            width: 90%;
+            max-width: 1000px;
+            max-height: 80%;
+            display: flex;
+            flex-direction: column;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            border: 3px solid #007bff;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .custom-modal.show .custom-modal-content {
+            transform: scale(1);
+        }
+
+        .custom-modal-content.video-modal {
+            max-width: 800px;
+            max-height: 600px;
+        }
+
+        .custom-modal-content.image-modal {
+            max-width: 1000px;
+            max-height: 90%;
+        }
+
+        .custom-modal-content.fullscreen {
+            max-width: 95%;
+            max-height: 95%;
+        }
+
+        .custom-modal-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 15px 15px 0 0;
+        }
+
+        .custom-modal-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #333;
+            margin: 0;
+        }
+
+        .custom-modal-body {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .custom-modal-footer {
+            padding: 1rem 2rem;
+            border-top: 1px solid #e9ecef;
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        .custom-close-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 18px;
+        }
+
+        .custom-close-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: rotate(90deg);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1040;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .custom-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #007bff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .image-container {
+            text-align: center;
+            max-height: 80vh;
+            overflow: hidden;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+        }
+
+        /* Card Hover Effects */
+        .event-card, .video-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .event-card:hover, .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
+        }
+
+        /* Video Play Button */
+        .video-play-btn {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            border: 3px solid rgba(255,255,255,0.8);
+        }
+        
+        .video-play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border-color: white;
+        }
+
+        /* Badge Styling */
+        .badge {
+            font-size: 0.75em;
+            padding: 0.5em 0.75em;
+        }
+
+        /* Animations */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
         @media (max-width: 768px) {
+            .navbar-vibrant {
+                background: linear-gradient(135deg, rgba(79, 70, 229, 0.98) 0%, rgba(124, 58, 237, 0.98) 100%);
+                z-index: 1050;
+            }
+
+            .navbar-vibrant .navbar-collapse {
+                background: rgba(79, 70, 229, 0.95);
+                border-radius: 10px;
+                margin-top: 10px;
+                padding: 15px;
+            }
+
+            .navbar-vibrant .nav-link {
+                color: white !important;
+                padding: 10px 15px;
+                border-radius: 5px;
+                margin: 2px 0;
+            }
+
+            .navbar-vibrant .nav-link:hover {
+                background: rgba(255, 255, 255, 0.1);
+                color: #fbbf24 !important;
+            }
+
+            .navbar-vibrant .navbar-toggler {
+                border: 2px solid white;
+                color: white;
+            }
+
+            .navbar-vibrant .navbar-toggler:focus {
+                box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25);
+            }
+
+            .navbar-vibrant .navbar-toggler-icon {
+                background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+            }
+
             .custom-modal-body {
                 padding: 1rem;
             }
@@ -679,22 +988,335 @@
     </style>
 
     <script>
+    // Standard JavaScript Modal Functions
+    function showModal(modalId) {
+        const modal = document.getElementById(modalId);
+        const overlay = document.getElementById('modalOverlay');
+        
+        if (modal && overlay) {
+            modal.style.display = 'block';
+            overlay.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            
+            // Add animation
+            setTimeout(() => {
+                modal.style.opacity = '1';
+                overlay.style.opacity = '1';
+            }, 10);
+        }
+    }
+
+    function hideModal(modalId) {
+        const modal = document.getElementById(modalId);
+        const overlay = document.getElementById('modalOverlay');
+        
+        if (modal && overlay) {
+            modal.style.opacity = '0';
+            overlay.style.opacity = '0';
+            
+            setTimeout(() => {
+                modal.style.display = 'none';
+                overlay.style.display = 'none';
+                document.body.style.overflow = '';
+            }, 300);
+        }
+    }
+
+    function closeEventsModal() {
+        hideModal('eventsContentModal');
+    }
+
+    function closeVideosModal() {
+        hideModal('videosContentModal');
+    }
+
+    function closeVideoModal() {
+        hideModal('videoModal');
+        // Clear video iframe
+        const videoFrame = document.getElementById('videoFrame');
+        if (videoFrame) {
+            videoFrame.src = '';
+        }
+    }
+
+    function closeImageModal() {
+        hideModal('imageModal');
+    }
+
+    function openEventsModal() {
+        showModal('eventsContentModal');
+        loadEventsContent();
+    }
+
+    function openVideosModal() {
+        showModal('videosContentModal');
+        loadVideosContent();
+    }
+
+    function openVideoModal(videoUrl, title) {
+        const videoFrame = document.getElementById('videoFrame');
+        const modalTitle = document.getElementById('videoModalLabel');
+        
+        if (modalTitle) modalTitle.textContent = title || 'Video';
+        
+        // Convert YouTube URL to embed URL
+        let embedUrl = '';
+        if (videoUrl.includes('youtube.com/watch?v=')) {
+            const videoId = videoUrl.split('v=')[1].split('&')[0];
+            embedUrl = `https://www.youtube.com/embed/${videoId}`;
+        } else if (videoUrl.includes('youtu.be/')) {
+            const videoId = videoUrl.split('youtu.be/')[1].split('?')[0];
+            embedUrl = `https://www.youtube.com/embed/${videoId}`;
+        }
+        
+        if (videoFrame) videoFrame.src = embedUrl;
+        showModal('videoModal');
+    }
+
+    function openImageModal(imageSrc, imageAlt) {
+        const imageModalImg = document.getElementById('imageModalImg');
+        const modalTitle = document.getElementById('imageModalLabel');
+        
+        if (imageModalImg) imageModalImg.src = imageSrc;
+        if (imageModalImg) imageModalImg.alt = imageAlt;
+        if (modalTitle) modalTitle.textContent = imageAlt;
+        
+        showModal('imageModal');
+    }
+
+    function loadEventsContent() {
+        const eventsContent = document.getElementById('eventsModalContent');
+        
+        if (eventsContent) {
+            // Show loading state
+            eventsContent.innerHTML = `
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-3">Loading events...</p>
+                </div>
+            `;
+        }
+        
+        // Fetch real events from Frappe API
+        fetch('/api/method/bloomers.api.get_content.get_recent_events')
+            .then(response => {
+                console.log('Events API Response Status:', response.status);
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('Events API Data:', data);
+                if (eventsContent && data && data.message) {
+                    const events = data.message;
+                    if (events.length > 0) {
+                        let eventsHtml = '<div class="row g-4">';
+                        
+                        events.forEach((event, index) => {
+                            eventsHtml += `
+                                <div class="col-lg-4 col-md-6">
+                                    <div class="card h-100 shadow-sm event-card">
+                                        ${event.featured_image ? 
+                                            `<img src="${event.featured_image}" class="card-img-top" alt="${event.title}" style="height: 250px; object-fit: cover;">` :
+                                            `<div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 250px;">
+                                                <i class="fa fa-calendar fa-4x text-muted"></i>
+                                            </div>`
+                                        }
+                                        
+                                        <div class="card-body">
+                                            <h5 class="card-title">${event.title}</h5>
+                                            <p class="card-text">
+                                                ${event.description || 'No description available.'}
+                                            </p>
+                                        </div>
+                                        
+                                        <div class="card-footer bg-transparent">
+                                            <button class="btn btn-gradient-primary w-100" onclick="openEventDetails('${event.name}')">View Details</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        });
+                        
+                        eventsHtml += '</div>';
+                        eventsContent.innerHTML = eventsHtml;
+                    } else {
+                        eventsContent.innerHTML = `
+                            <div class="text-center py-5">
+                                <div class="mb-4">
+                                    <i class="fa fa-calendar fa-5x text-muted"></i>
+                                </div>
+                                <h4 class="mb-3">No Recent Events</h4>
+                                <p class="text-muted">Check back soon for upcoming events!</p>
+                            </div>
+                        `;
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error loading events:', error);
+                if (eventsContent) {
+                    eventsContent.innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="fa fa-exclamation-triangle me-2"></i>
+                            Error loading events. Please try again later.
+                        </div>
+                    `;
+                }
+            });
+    }
+
+    function loadVideosContent() {
+        const videosContent = document.getElementById('videosModalContent');
+        
+        if (videosContent) {
+            // Show loading state
+            videosContent.innerHTML = `
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-3">Loading videos...</p>
+                </div>
+            `;
+        }
+        
+        // Fetch real videos from Frappe API
+        fetch('/api/method/bloomers.api.get_content.get_recent_videos')
+            .then(response => {
+                console.log('Videos API Response Status:', response.status);
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('Videos API Data:', data);
+                if (videosContent && data && data.message) {
+                    const videos = data.message;
+                    if (videos.length > 0) {
+                        let videosHtml = '<div class="row g-4">';
+                        
+                        videos.forEach((video, index) => {
+                            // Extract video ID from YouTube URL for thumbnail
+                            let videoId = '';
+                            let thumbnailUrl = video.thumbnail_image;
+                            
+                            if (video.youtube_url.includes('youtube.com/watch?v=')) {
+                                videoId = video.youtube_url.split('v=')[1].split('&')[0];
+                            } else if (video.youtube_url.includes('youtu.be/')) {
+                                videoId = video.youtube_url.split('youtu.be/')[1].split('?')[0];
+                            }
+                            
+                            // Use custom thumbnail or YouTube thumbnail
+                            if (!thumbnailUrl && videoId) {
+                                thumbnailUrl = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+                            }
+                            
+                            videosHtml += `
+                                <div class="col-lg-4 col-md-6">
+                                    <div class="card h-100 shadow-sm border-0 video-card">
+                                        <div class="position-relative">
+                                            ${thumbnailUrl ? 
+                                                `<img src="${thumbnailUrl}" class="card-img-top" alt="${video.title}" style="height: 250px; object-fit: cover;">` :
+                                                `<div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 250px;">
+                                                    <i class="fa fa-video fa-4x text-muted"></i>
+                                                </div>`
+                                            }
+                                            <div class="position-absolute top-50 start-50 translate-middle">
+                                                <button class="btn btn-gradient-primary rounded-circle video-play-btn" onclick="openVideoModal('${video.youtube_url}', '${video.title}')">
+                                                    <i class="fas fa-play"></i>
+                                                </button>
+                                            </div>
+                                            ${video.duration ? `<div class="position-absolute bottom-0 end-0 m-2"><span class="badge bg-dark">${video.duration}</span></div>` : ''}
+                                            ${video.featured ? `<div class="position-absolute top-0 start-0 m-2"><span class="badge bg-warning">Featured</span></div>` : ''}
+                                        </div>
+                                        
+                                        <div class="card-body">
+                                            <h5 class="card-title">${video.title}</h5>
+                                            <p class="card-text text-muted">
+                                                ${video.description || 'No description available.'}
+                                            </p>
+                                            ${video.category ? `<span class="badge bg-gradient-primary text-white">${video.category}</span>` : ''}
+                                        </div>
+                                        
+                                    </div>
+                                </div>
+                            `;
+                        });
+                        
+                        videosHtml += '</div>';
+                        videosContent.innerHTML = videosHtml;
+                    } else {
+                        videosContent.innerHTML = `
+                            <div class="text-center py-5">
+                                <div class="mb-4">
+                                    <i class="fa fa-video fa-5x text-muted"></i>
+                                </div>
+                                <h4 class="mb-3">No Recent Videos</h4>
+                                <p class="text-muted">Check back soon for new videos!</p>
+                            </div>
+                        `;
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error loading videos:', error);
+                if (videosContent) {
+                    videosContent.innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="fa fa-exclamation-triangle me-2"></i>
+                            Error loading videos. Please try again later.
+                        </div>
+                    `;
+                }
+            });
+    }
+
+    function openEventDetails(eventId) {
+        // Close the events modal first
+        closeEventsModal();
+        
+        // Navigate to the event detail page
+        window.location.href = `/event_detail/${eventId}`;
+    }
+
     // Floating buttons functionality
     document.addEventListener('DOMContentLoaded', function() {
         const eventsBtn = document.getElementById('eventsBtn');
         const videosBtn = document.getElementById('videosBtn');
         
         if (eventsBtn) {
-            eventsBtn.addEventListener('click', function() {
-                window.location.href = '/events';
-            });
+            eventsBtn.addEventListener('click', openEventsModal);
         }
         
         if (videosBtn) {
-            videosBtn.addEventListener('click', function() {
-                window.location.href = '/videos';
+            videosBtn.addEventListener('click', openVideosModal);
+        }
+
+        // Close modals when clicking overlay
+        const overlay = document.getElementById('modalOverlay');
+        if (overlay) {
+            overlay.addEventListener('click', function() {
+                closeEventsModal();
+                closeVideosModal();
+                closeVideoModal();
+                closeImageModal();
             });
         }
+
+        // Close modals with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeEventsModal();
+                closeVideosModal();
+                closeVideoModal();
+                closeImageModal();
+            }
+        });
 
         // Add pulse animation to floating buttons
         setTimeout(() => {

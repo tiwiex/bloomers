@@ -213,7 +213,7 @@
                         <h4 class="mb-3">{{ testimony.title }}</h4>
                         {% endif %}
                         <p class="fs-5">{{ testimony.content }}</p>
-                        <div class="d-flex align-items-center bg-white me-n5" style="border-radius: 50px 0 0 50px;">
+                        <div class="d-flex align-items-center bg-white rounded p-3">
                             {% if testimony.guardian_image %}
                             <img class="img-fluid flex-shrink-0 rounded-circle" 
                                  src="{{ testimony.guardian_image }}" 
@@ -224,9 +224,9 @@
                                  style="width: 90px; height: 90px;">
                             {% endif %}
                             <div class="ps-3">
-                                <h3 class="mb-1">{{ testimony.guardian_name }}</h3>
+                                <h5 class="mb-1">{{ testimony.guardian_name }}</h5>
                                 {% if testimony.guardian_designation %}
-                                <span>{{ testimony.guardian_designation }}</span>
+                                <small class="text-muted">{{ testimony.guardian_designation }}</small>
                                 {% endif %}
                                 {% if testimony.rating %}
                                 <div class="mt-2">
